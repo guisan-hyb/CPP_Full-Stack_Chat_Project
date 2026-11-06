@@ -303,3 +303,7 @@ mysql --host=192.168.182.129 --port=3306 --user=chat_local guisan `
 - [Ping-Pong 原始 JSON](数据/v1-pingpong-windows-20261106.json)
 - [v1 原性能测试报告](v1性能测试报告.md)
 - [ChatServer 跨节点性能优化思路](ChatServer跨节点性能优化思路.md)
+
+## 11. 后续连接容量测试
+
+- [v1 并发连接容量测试报告](v1并发连接容量测试报告.md)

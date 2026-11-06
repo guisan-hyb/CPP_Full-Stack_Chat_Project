@@ -23,6 +23,8 @@ while ($true) {
         } else {
             $null
         }
+        $row["${name}HandleCount"] = if ($process) { $process.HandleCount } else { $null }
+        $row["${name}ThreadCount"] = if ($process) { $process.Threads.Count } else { $null }
     }
 
     try {

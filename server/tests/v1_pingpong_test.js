@@ -7,11 +7,16 @@ const CHAT2_HOST = process.env.CHAT2_HOST || CHAT1_HOST;
 const CHAT2_PORT = Number(process.env.CHAT2_PORT || 8991);
 const REDIS_HOST = process.env.REDIS_HOST || '127.0.0.1';
 const REDIS_PORT = Number(process.env.REDIS_PORT || 6379);
+const LOCAL_ADDRESSES = splitStrings(process.env.PP_LOCAL_ADDRESSES || '');
+const LOCAL_PORT_START = Number(process.env.PP_LOCAL_PORT_START || 0);
 const FIXTURE_UID_START = Number(process.env.PP_UID_START || 200001);
 const FIXTURE_PAIRS = Number(process.env.PP_FIXTURE_PAIRS || 500);
+const USERS_AVAILABLE = Number(process.env.PP_USERS || FIXTURE_PAIRS * 2);
 const DURATION_MS = Number(process.env.PP_DURATION_MS || 10000);
 const WARMUP_RTT = Number(process.env.PP_WARMUP_RTT || 10);
 const REQUEST_TIMEOUT_MS = Number(process.env.PP_TIMEOUT_MS || 5000);
+const CONNECTION_MAX_FAILURES = Number(process.env.PP_CONNECTION_MAX_FAILURES || 20);
+const OFFLINE_WAIT_MS = Number(process.env.PP_OFFLINE_WAIT_MS || 60000);
 const OUTPUT_FILE = process.env.PP_OUTPUT || 'pingpong-results.json';
 const TOKEN = process.env.PP_TOKEN || `pp-token-${Date.now()}`;
 const MESSAGE_CONTENT = 'p'.repeat(64);
@@ -29,6 +34,8 @@ const CONNECTION_LEVELS = splitNumbers(
     process.env.PP_CONNECTION_LEVELS || '100,200,400,800,1000');
 const MODES = splitStrings(process.env.PP_MODES || 'same,cross');
 const ADAPTIVE_SEARCH = process.env.PP_ADAPTIVE !== '0';
+const RUN_PINGPONG = process.env.PP_RUN_PINGPONG !== '0';
+const RUN_CONNECTIONS = process.env.PP_RUN_CONNECTIONS !== '0';
 const RUN_ID = `${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
 
 function splitNumbers(value) {
@@ -202,9 +209,14 @@ class TcpPeer {
         this.closed = false;
     }
 
-    connect(host, port) {
+    connect(host, port, localAddress = undefined, localPort = undefined) {
         return new Promise((resolve, reject) => {
-            this.socket = net.createConnection({ host, port });
+            this.socket = net.createConnection({
+                host,
+                port,
+                localAddress,
+                localPort
+            });
             this.socket.setNoDelay(true);
             this.socket.once('connect', resolve);
             this.socket.once('error', reject);
@@ -360,24 +372,38 @@ async function seedTokens(redis, count) {
 }
 
 async function clearTokens(redis, count) {
+    const keys = [];
     for (let index = 0; index < count; index += 1) {
         const user = fixtureUser(index);
-        await redis.command('DEL', `utoken_${user.uid}`);
-        await redis.command('DEL', `uip_${user.uid}`);
+        keys.push(`utoken_${user.uid}`, `uip_${user.uid}`);
+    }
+    for (let index = 0; index < keys.length; index += 500) {
+        await redis.command('DEL', ...keys.slice(index, index + 500));
     }
 }
 
-async function openPeer(user, host, port) {
+async function openPeer(
+    user,
+    host,
+    port,
+    localAddress = undefined,
+    localPort = undefined) {
     const peer = new TcpPeer(String(user.uid));
     const startedAt = process.hrtime.bigint();
-    await peer.connect(host, port);
-    const login = await peer.login(user.uid);
-    const latencyMs = elapsedMs(startedAt);
-    if (login.response.error !== 0) {
+    try {
+        await peer.connect(host, port, localAddress, localPort);
+        const login = await peer.login(user.uid);
+        const latencyMs = elapsedMs(startedAt);
+        if (login.response.error !== 0) {
+            throw new Error(`login uid=${user.uid} failed: ${JSON.stringify(login.response)}`);
+        }
+        return { peer, latencyMs, loginLatencyMs: login.latencyMs };
+    } catch (error) {
         peer.close();
-        throw new Error(`login uid=${user.uid} failed: ${JSON.stringify(login.response)}`);
+        const source = `${localAddress || 'auto'}:${localPort || 'auto'}`;
+        error.message = `source ${source} -> ${host}:${port}: ${error.message}`;
+        throw error;
     }
-    return { peer, latencyMs, loginLatencyMs: login.latencyMs };
 }
 
 function pairTargets(pair, mode) {
@@ -551,37 +577,79 @@ async function benchmarkPingpong(pairCount, mode) {
     };
 }
 
-async function benchmarkConnections(connectionCount) {
+async function benchmarkConnections(connectionCount, redis) {
     const peers = [];
     const records = [];
     const startedAt = process.hrtime.bigint();
     let loginFinishedAt = null;
+    let stoppedEarly = false;
+    let lastSuccessfulConnection = 0;
+    let firstFailedConnection = null;
     try {
         for (let index = 0; index < connectionCount; index += 1) {
             const target = index % 2 === 0
                 ? [CHAT1_HOST, CHAT1_PORT]
                 : [CHAT2_HOST, CHAT2_PORT];
             const user = fixtureUser(index);
+            const localAddress = LOCAL_ADDRESSES.length > 0
+                ? LOCAL_ADDRESSES[index % LOCAL_ADDRESSES.length]
+                : undefined;
+            const localPort = LOCAL_ADDRESSES.length > 0 && LOCAL_PORT_START > 0
+                ? LOCAL_PORT_START + Math.floor(index / LOCAL_ADDRESSES.length)
+                : undefined;
             try {
-                const opened = await openPeer(user, target[0], target[1]);
+                const opened = await openPeer(
+                    user, target[0], target[1], localAddress, localPort);
                 peers.push(opened.peer);
                 records.push({ ok: true, latencyMs: opened.latencyMs });
+                lastSuccessfulConnection = index + 1;
             } catch (error) {
+                if (firstFailedConnection === null) {
+                    firstFailedConnection = index + 1;
+                }
                 records.push({ ok: false, latencyMs: 0, error: error.message });
+                if (records.filter(record => !record.ok).length >= CONNECTION_MAX_FAILURES) {
+                    stoppedEarly = true;
+                    break;
+                }
             }
         }
+        const online = await onlineCount(redis);
+        const localPorts = peers
+            .map(peer => peer.socket && peer.socket.localPort)
+            .filter(port => Number.isInteger(port) && port > 0);
+        const localTuples = new Set(peers
+            .map(peer => {
+                const address = peer.socket && peer.socket.localAddress;
+                const port = peer.socket && peer.socket.localPort;
+                return address && port ? `${address}:${port}` : null;
+            })
+            .filter(Boolean));
         loginFinishedAt = process.hrtime.bigint();
         await new Promise(resolve => setTimeout(resolve, 1000));
+        return {
+            phase: 'connection_stress',
+            connectionsRequested: connectionCount,
+            connectionsEstablished: peers.length,
+            stoppedEarly,
+            failureLimit: CONNECTION_MAX_FAILURES,
+            holdSeconds: 1,
+            lastSuccessfulConnection,
+            firstFailedConnection,
+            onlineWhileHolding: online,
+            clientLocalPorts: {
+                count: localPorts.length,
+                unique: new Set(localPorts).size,
+                uniqueAddressPortTuples: localTuples.size,
+                min: localPorts.length ? Math.min(...localPorts) : null,
+                max: localPorts.length ? Math.max(...localPorts) : null,
+                localAddresses: LOCAL_ADDRESSES
+            },
+            ...summarizeRecords(records, Number(loginFinishedAt - startedAt) / 1e6)
+        };
     } finally {
         for (const peer of peers) peer.close();
-        await new Promise(resolve => setTimeout(resolve, 1000));
     }
-    return {
-        phase: 'connection_stress',
-        connectionsRequested: connectionCount,
-        holdSeconds: 1,
-        ...summarizeRecords(records, Number(loginFinishedAt - startedAt) / 1e6)
-    };
 }
 
 async function onlineCount(redis) {
@@ -595,7 +663,8 @@ async function onlineCount(redis) {
 }
 
 async function waitForOffline(redis) {
-    for (let attempt = 0; attempt < 40; attempt += 1) {
+    const maxAttempts = Math.max(40, Math.ceil(OFFLINE_WAIT_MS / 250));
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
         const count = await onlineCount(redis);
         if (count.total === 0) return count;
         await new Promise(resolve => setTimeout(resolve, 250));
@@ -651,10 +720,13 @@ function cpuInfo() {
 
 async function main() {
     const redis = new MiniRedis();
+    const levelsNeedingUsers = [
+        ...(RUN_PINGPONG ? COARSE_PAIR_LEVELS.map(value => value * 2) : []),
+        ...(RUN_CONNECTIONS ? CONNECTION_LEVELS : [])
+    ];
     const requiredUsers = Math.min(
-        FIXTURE_PAIRS * 2,
-        Math.max(...COARSE_PAIR_LEVELS.map(v => v * 2),
-            ...CONNECTION_LEVELS));
+        USERS_AVAILABLE,
+        Math.max(0, ...levelsNeedingUsers));
     const results = {
         runId: RUN_ID,
         startedAt: new Date().toISOString(),
@@ -679,10 +751,15 @@ async function main() {
         settings: {
             fixtureUidStart: FIXTURE_UID_START,
             fixturePairs: FIXTURE_PAIRS,
+            usersAvailable: USERS_AVAILABLE,
             coarsePairLevels: COARSE_PAIR_LEVELS,
             connectionLevels: CONNECTION_LEVELS,
+            localAddresses: LOCAL_ADDRESSES,
+            localPortStart: LOCAL_PORT_START || null,
             modes: MODES,
-            adaptiveSearch: ADAPTIVE_SEARCH
+            adaptiveSearch: ADAPTIVE_SEARCH,
+            runPingpong: RUN_PINGPONG,
+            runConnections: RUN_CONNECTIONS
         },
         phases: []
     };
@@ -697,7 +774,7 @@ async function main() {
         console.log(`Seeding ${requiredUsers} Redis tokens...`);
         await seedTokens(redis, requiredUsers);
 
-        for (const mode of MODES) {
+        for (const mode of RUN_PINGPONG ? MODES : []) {
             for (const pairCount of COARSE_PAIR_LEVELS) {
                 if (pairCount > FIXTURE_PAIRS) continue;
                 console.log(`${mode} ping-pong pairs=${pairCount}, sockets=${pairCount * 2}`);
@@ -719,10 +796,21 @@ async function main() {
             results.limits[mode] = await findLimit(results, mode);
         }
 
-        for (const connectionCount of CONNECTION_LEVELS) {
+        for (const connectionCount of RUN_CONNECTIONS ? CONNECTION_LEVELS : []) {
             console.log(`Connection stress sockets=${connectionCount}`);
-            results.phases.push(await benchmarkConnections(connectionCount));
-            await waitForOffline(redis);
+            const point = await benchmarkConnections(connectionCount, redis);
+            results.phases.push(point);
+            console.log(JSON.stringify({
+                connections: connectionCount,
+                established: point.connectionsEstablished,
+                failures: point.failures,
+                stoppedEarly: point.stoppedEarly,
+                p95: point.latencyMs.p95
+            }));
+            const offline = await waitForOffline(redis);
+            if (offline.total !== 0) {
+                throw new Error(`online count did not settle after ${connectionCount} connections: ${JSON.stringify(offline)}`);
+            }
         }
 
         results.finalOnline = await waitForOffline(redis);

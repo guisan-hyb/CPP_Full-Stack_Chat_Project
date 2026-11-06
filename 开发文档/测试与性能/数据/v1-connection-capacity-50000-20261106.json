@@ -1,0 +1,116 @@
+{
+  "runId": "1793971844609-1e4ab1",
+  "startedAt": "2026-11-06T13:30:44.609Z",
+  "definition": {
+    "pingpong": "A sends 1017, B receives 1019, B replies with 1017, A receives 1019",
+    "threshold": "full round-trip p95 <= 10ms",
+    "connectionCount": "one pair has two TCP connections"
+  },
+  "environment": {
+    "appHost": "Windows",
+    "appBuild": "Release",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "node": "v24.21.0",
+    "chat1": "127.0.0.1:8990",
+    "chat2": "127.0.0.1:8991",
+    "redis": "192.168.182.129:6379",
+    "payloadBytes": 64,
+    "durationMs": 10000,
+    "warmupRtt": 10,
+    "requestTimeoutMs": 5000
+  },
+  "settings": {
+    "fixtureUidStart": 300001,
+    "fixturePairs": 0,
+    "usersAvailable": 50000,
+    "coarsePairLevels": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      400,
+      500
+    ],
+    "connectionLevels": [
+      50000
+    ],
+    "localAddresses": [
+      "127.0.0.40",
+      "127.0.0.41",
+      "127.0.0.42",
+      "127.0.0.43",
+      "127.0.0.44",
+      "127.0.0.45",
+      "127.0.0.46",
+      "127.0.0.47"
+    ],
+    "localPortStart": 40000,
+    "modes": [
+      "same",
+      "cross"
+    ],
+    "adaptiveSearch": true,
+    "runPingpong": false,
+    "runConnections": true
+  },
+  "phases": [
+    {
+      "phase": "connection_stress",
+      "connectionsRequested": 50000,
+      "connectionsEstablished": 50000,
+      "stoppedEarly": false,
+      "failureLimit": 10,
+      "holdSeconds": 1,
+      "lastSuccessfulConnection": 50000,
+      "firstFailedConnection": null,
+      "onlineWhileHolding": {
+        "chat1": 25000,
+        "chat2": 25000,
+        "total": 50000
+      },
+      "clientLocalPorts": {
+        "count": 50000,
+        "unique": 6250,
+        "uniqueAddressPortTuples": 50000,
+        "min": 40000,
+        "max": 46249,
+        "localAddresses": [
+          "127.0.0.40",
+          "127.0.0.41",
+          "127.0.0.42",
+          "127.0.0.43",
+          "127.0.0.44",
+          "127.0.0.45",
+          "127.0.0.46",
+          "127.0.0.47"
+        ]
+      },
+      "durationSeconds": 337.593,
+      "attempts": 50000,
+      "successes": 50000,
+      "failures": 0,
+      "successRatePercent": 100,
+      "errorCounts": {},
+      "throughputPerSecond": 148.107,
+      "latencyMs": {
+        "count": 50000,
+        "min": 2.468,
+        "mean": 6.745,
+        "p50": 3.819,
+        "p95": 23.71,
+        "p99": 25.559,
+        "max": 32.228
+      }
+    }
+  ],
+  "finalOnline": {
+    "chat1": 0,
+    "chat2": 0,
+    "total": 0
+  },
+  "finishedAt": "2026-11-06T13:37:06.933Z",
+  "durationSeconds": 382.324
+}

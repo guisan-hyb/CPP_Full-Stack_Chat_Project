@@ -1,0 +1,113 @@
+{
+  "runId": "1793971506538-29960c",
+  "startedAt": "2026-11-06T13:25:06.538Z",
+  "definition": {
+    "pingpong": "A sends 1017, B receives 1019, B replies with 1017, A receives 1019",
+    "threshold": "full round-trip p95 <= 10ms",
+    "connectionCount": "one pair has two TCP connections"
+  },
+  "environment": {
+    "appHost": "Windows",
+    "appBuild": "Release",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "node": "v24.21.0",
+    "chat1": "127.0.0.1:8990",
+    "chat2": "127.0.0.1:8991",
+    "redis": "192.168.182.129:6379",
+    "payloadBytes": 64,
+    "durationMs": 10000,
+    "warmupRtt": 10,
+    "requestTimeoutMs": 5000
+  },
+  "settings": {
+    "fixtureUidStart": 300001,
+    "fixturePairs": 0,
+    "usersAvailable": 30000,
+    "coarsePairLevels": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      400,
+      500
+    ],
+    "connectionLevels": [
+      30000
+    ],
+    "localAddresses": [
+      "127.0.0.24",
+      "127.0.0.25",
+      "127.0.0.26",
+      "127.0.0.27"
+    ],
+    "localPortStart": 30000,
+    "modes": [
+      "same",
+      "cross"
+    ],
+    "adaptiveSearch": true,
+    "runPingpong": false,
+    "runConnections": true
+  },
+  "phases": [
+    {
+      "phase": "connection_stress",
+      "connectionsRequested": 30000,
+      "connectionsEstablished": 29996,
+      "stoppedEarly": false,
+      "failureLimit": 10,
+      "holdSeconds": 1,
+      "lastSuccessfulConnection": 30000,
+      "firstFailedConnection": 12241,
+      "onlineWhileHolding": {
+        "chat1": 14998,
+        "chat2": 14998,
+        "total": 29996
+      },
+      "clientLocalPorts": {
+        "count": 29996,
+        "unique": 7499,
+        "uniqueAddressPortTuples": 29996,
+        "min": 30000,
+        "max": 37499,
+        "localAddresses": [
+          "127.0.0.24",
+          "127.0.0.25",
+          "127.0.0.26",
+          "127.0.0.27"
+        ]
+      },
+      "durationSeconds": 226.275,
+      "attempts": 30000,
+      "successes": 29996,
+      "failures": 4,
+      "successRatePercent": 99.987,
+      "errorCounts": {
+        "source 127.0.0.24:33060 -> 127.0.0.1:8990: bind EACCES 127.0.0.24:33060": 1,
+        "source 127.0.0.25:33060 -> 127.0.0.1:8991: bind EACCES 127.0.0.25:33060": 1,
+        "source 127.0.0.26:33060 -> 127.0.0.1:8990: bind EACCES 127.0.0.26:33060": 1,
+        "source 127.0.0.27:33060 -> 127.0.0.1:8991: bind EACCES 127.0.0.27:33060": 1
+      },
+      "throughputPerSecond": 132.565,
+      "latencyMs": {
+        "count": 29996,
+        "min": 2.124,
+        "mean": 7.537,
+        "p50": 3.984,
+        "p95": 24.748,
+        "p99": 26.019,
+        "max": 27.822
+      }
+    }
+  ],
+  "finalOnline": {
+    "chat1": 0,
+    "chat2": 0,
+    "total": 0
+  },
+  "finishedAt": "2026-11-06T13:29:17.989Z",
+  "durationSeconds": 251.451
+}

@@ -1,0 +1,95 @@
+{
+  "runId": "1793971159845-480d5a",
+  "startedAt": "2026-11-06T13:19:19.846Z",
+  "definition": {
+    "pingpong": "A sends 1017, B receives 1019, B replies with 1017, A receives 1019",
+    "threshold": "full round-trip p95 <= 10ms",
+    "connectionCount": "one pair has two TCP connections"
+  },
+  "environment": {
+    "appHost": "Windows",
+    "appBuild": "Release",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "node": "v24.21.0",
+    "chat1": "127.0.0.1:8990",
+    "chat2": "127.0.0.1:8991",
+    "redis": "192.168.182.129:6379",
+    "payloadBytes": 64,
+    "durationMs": 10000,
+    "warmupRtt": 10,
+    "requestTimeoutMs": 5000
+  },
+  "settings": {
+    "fixtureUidStart": 300001,
+    "fixturePairs": 0,
+    "usersAvailable": 30000,
+    "coarsePairLevels": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      400,
+      500
+    ],
+    "connectionLevels": [
+      16300
+    ],
+    "modes": [
+      "same",
+      "cross"
+    ],
+    "adaptiveSearch": true,
+    "runPingpong": false,
+    "runConnections": true
+  },
+  "phases": [
+    {
+      "phase": "connection_stress",
+      "connectionsRequested": 16300,
+      "connectionsEstablished": 16283,
+      "stoppedEarly": true,
+      "failureLimit": 10,
+      "holdSeconds": 1,
+      "onlineWhileHolding": {
+        "chat1": 8142,
+        "chat2": 8141,
+        "total": 16283
+      },
+      "clientLocalPorts": {
+        "count": 16283,
+        "unique": 16283,
+        "min": 49152,
+        "max": 65535
+      },
+      "durationSeconds": 94.603,
+      "attempts": 16293,
+      "successes": 16283,
+      "failures": 10,
+      "successRatePercent": 99.939,
+      "errorCounts": {
+        "connect ENOBUFS 127.0.0.1:8991 - Local (undefined:undefined)": 5,
+        "connect ENOBUFS 127.0.0.1:8990 - Local (undefined:undefined)": 5
+      },
+      "throughputPerSecond": 172.12,
+      "latencyMs": {
+        "count": 16283,
+        "min": 2.154,
+        "mean": 5.803,
+        "p50": 3.224,
+        "p95": 22.595,
+        "p99": 24.536,
+        "max": 43.027
+      }
+    }
+  ],
+  "finalOnline": {
+    "chat1": 0,
+    "chat2": 0,
+    "total": 0
+  },
+  "finishedAt": "2026-11-06T13:21:08.017Z",
+  "durationSeconds": 108.171
+}

@@ -1,0 +1,92 @@
+{
+  "runId": "1793970838653-65b2a1",
+  "startedAt": "2026-11-06T13:13:58.653Z",
+  "definition": {
+    "pingpong": "A sends 1017, B receives 1019, B replies with 1017, A receives 1019",
+    "threshold": "full round-trip p95 <= 10ms",
+    "connectionCount": "one pair has two TCP connections"
+  },
+  "environment": {
+    "appHost": "Windows",
+    "appBuild": "Release",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "node": "v24.21.0",
+    "chat1": "127.0.0.1:8990",
+    "chat2": "127.0.0.1:8991",
+    "redis": "192.168.182.129:6379",
+    "payloadBytes": 64,
+    "durationMs": 10000,
+    "warmupRtt": 10,
+    "requestTimeoutMs": 5000
+  },
+  "settings": {
+    "fixtureUidStart": 300001,
+    "fixturePairs": 0,
+    "usersAvailable": 30000,
+    "coarsePairLevels": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      400,
+      500
+    ],
+    "connectionLevels": [
+      16000
+    ],
+    "modes": [
+      "same",
+      "cross"
+    ],
+    "adaptiveSearch": true,
+    "runPingpong": false,
+    "runConnections": true
+  },
+  "phases": [
+    {
+      "phase": "connection_stress",
+      "connectionsRequested": 16000,
+      "connectionsEstablished": 16000,
+      "stoppedEarly": false,
+      "failureLimit": 20,
+      "holdSeconds": 1,
+      "onlineWhileHolding": {
+        "chat1": 8000,
+        "chat2": 8000,
+        "total": 16000
+      },
+      "clientLocalPorts": {
+        "count": 16000,
+        "unique": 16000,
+        "min": 49152,
+        "max": 65535
+      },
+      "durationSeconds": 115.781,
+      "attempts": 16000,
+      "successes": 16000,
+      "failures": 0,
+      "successRatePercent": 100,
+      "errorCounts": {},
+      "throughputPerSecond": 138.192,
+      "latencyMs": {
+        "count": 16000,
+        "min": 2.168,
+        "mean": 7.23,
+        "p50": 3.788,
+        "p95": 24.526,
+        "p99": 25.867,
+        "max": 28.513
+      }
+    }
+  ],
+  "finalOnline": {
+    "chat1": 0,
+    "chat2": 0,
+    "total": 0
+  },
+  "finishedAt": "2026-11-06T13:16:07.435Z",
+  "durationSeconds": 128.782
+}
