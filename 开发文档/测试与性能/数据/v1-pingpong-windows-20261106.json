@@ -1,0 +1,1628 @@
+{
+  "runId": "1793968593868-a44798",
+  "startedAt": "2026-11-06T12:36:33.868Z",
+  "definition": {
+    "pingpong": "A sends 1017, B receives 1019, B replies with 1017, A receives 1019",
+    "threshold": "full round-trip p95 <= 10ms",
+    "connectionCount": "one pair has two TCP connections"
+  },
+  "environment": {
+    "appHost": "Windows",
+    "appBuild": "Release",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "node": "v24.21.0",
+    "chat1": "127.0.0.1:8990",
+    "chat2": "127.0.0.1:8991",
+    "redis": "192.168.182.129:6379",
+    "payloadBytes": 64,
+    "durationMs": 10000,
+    "warmupRtt": 10,
+    "requestTimeoutMs": 5000
+  },
+  "settings": {
+    "fixtureUidStart": 200001,
+    "fixturePairs": 500,
+    "coarsePairLevels": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      400,
+      500
+    ],
+    "connectionLevels": [
+      100,
+      200,
+      400,
+      800,
+      1000
+    ],
+    "modes": [
+      "same",
+      "cross"
+    ],
+    "adaptiveSearch": true
+  },
+  "phases": [
+    {
+      "phase": "pingpong",
+      "mode": "same",
+      "pairsRequested": 1,
+      "pairsOpened": 1,
+      "tcpConnectionsRequested": 2,
+      "tcpConnectionsOpened": 2,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 0.021,
+        "attempts": 2,
+        "successes": 2,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 97.509,
+        "latencyMs": {
+          "count": 2,
+          "min": 4.554,
+          "mean": 10.177,
+          "p50": 4.554,
+          "p95": 15.8,
+          "p99": 15.8,
+          "max": 15.8
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.002,
+        "attempts": 2189,
+        "successes": 2189,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 218.864,
+        "latencyMs": {
+          "count": 2189,
+          "min": 1.821,
+          "mean": 4.567,
+          "p50": 2.637,
+          "p95": 17.344,
+          "p99": 22.598,
+          "max": 24.889
+        }
+      },
+      "forward": {
+        "durationSeconds": 11.082,
+        "attempts": 2189,
+        "successes": 2189,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 197.53,
+        "latencyMs": {
+          "count": 2189,
+          "min": 0.857,
+          "mean": 2.248,
+          "p50": 1.26,
+          "p95": 10.867,
+          "p99": 12.378,
+          "max": 15.345
+        }
+      },
+      "reply": {
+        "durationSeconds": 11.083,
+        "attempts": 2189,
+        "successes": 2189,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 197.507,
+        "latencyMs": {
+          "count": 2189,
+          "min": 0.862,
+          "mean": 2.261,
+          "p50": 1.257,
+          "p95": 10.959,
+          "p99": 12.424,
+          "max": 13.972
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "same",
+      "pairsRequested": 5,
+      "pairsOpened": 5,
+      "tcpConnectionsRequested": 10,
+      "tcpConnectionsOpened": 10,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 0.035,
+        "attempts": 10,
+        "successes": 10,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 282.033,
+        "latencyMs": {
+          "count": 10,
+          "min": 2.681,
+          "mean": 3.527,
+          "p50": 3.403,
+          "p95": 4.897,
+          "p99": 4.897,
+          "max": 4.897
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.013,
+        "attempts": 5610,
+        "successes": 5610,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 560.282,
+        "latencyMs": {
+          "count": 5610,
+          "min": 3.746,
+          "mean": 8.914,
+          "p50": 7.687,
+          "p95": 12.946,
+          "p99": 16.532,
+          "max": 758.92
+        }
+      },
+      "forward": {
+        "durationSeconds": 11.196,
+        "attempts": 5610,
+        "successes": 5610,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 501.058,
+        "latencyMs": {
+          "count": 5610,
+          "min": 1.325,
+          "mean": 4.54,
+          "p50": 3.66,
+          "p95": 7.145,
+          "p99": 9.417,
+          "max": 754.805
+        }
+      },
+      "reply": {
+        "durationSeconds": 11.201,
+        "attempts": 5610,
+        "successes": 5610,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 500.863,
+        "latencyMs": {
+          "count": 5610,
+          "min": 1.155,
+          "mean": 4.311,
+          "p50": 3.68,
+          "p95": 7.162,
+          "p99": 9.174,
+          "max": 507.969
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "same",
+      "pairsRequested": 10,
+      "pairsOpened": 10,
+      "tcpConnectionsRequested": 20,
+      "tcpConnectionsOpened": 20,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 0.094,
+        "attempts": 20,
+        "successes": 20,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 213.628,
+        "latencyMs": {
+          "count": 20,
+          "min": 3.161,
+          "mean": 4.666,
+          "p50": 3.478,
+          "p95": 5.874,
+          "p99": 22.373,
+          "max": 22.373
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.04,
+        "attempts": 4989,
+        "successes": 4989,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 496.917,
+        "latencyMs": {
+          "count": 4989,
+          "min": 6.699,
+          "mean": 20.066,
+          "p50": 16.916,
+          "p95": 29.598,
+          "p99": 82.815,
+          "max": 641.239
+        }
+      },
+      "forward": {
+        "durationSeconds": 11.322,
+        "attempts": 4989,
+        "successes": 4989,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 440.651,
+        "latencyMs": {
+          "count": 4989,
+          "min": 1.465,
+          "mean": 9.805,
+          "p50": 8.338,
+          "p95": 15.553,
+          "p99": 27.375,
+          "max": 523.932
+        }
+      },
+      "reply": {
+        "durationSeconds": 11.326,
+        "attempts": 4989,
+        "successes": 4989,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 440.499,
+        "latencyMs": {
+          "count": 4989,
+          "min": 1.731,
+          "mean": 10.173,
+          "p50": 8.226,
+          "p95": 15.48,
+          "p99": 26.004,
+          "max": 630.938
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "same",
+      "pairsRequested": 25,
+      "pairsOpened": 25,
+      "tcpConnectionsRequested": 50,
+      "tcpConnectionsOpened": 50,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 0.277,
+        "attempts": 50,
+        "successes": 50,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 180.565,
+        "latencyMs": {
+          "count": 50,
+          "min": 2.533,
+          "mean": 5.533,
+          "p50": 3.154,
+          "p95": 22.183,
+          "p99": 25.141,
+          "max": 25.141
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.054,
+        "attempts": 5658,
+        "successes": 5658,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 562.753,
+        "latencyMs": {
+          "count": 5658,
+          "min": 11.533,
+          "mean": 44.266,
+          "p50": 35.899,
+          "p95": 86.317,
+          "p99": 224.253,
+          "max": 608.897
+        }
+      },
+      "forward": {
+        "durationSeconds": 11.817,
+        "attempts": 5658,
+        "successes": 5658,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 478.81,
+        "latencyMs": {
+          "count": 5658,
+          "min": 1.55,
+          "mean": 22.122,
+          "p50": 17.245,
+          "p95": 43.425,
+          "p99": 151.145,
+          "max": 499.699
+        }
+      },
+      "reply": {
+        "durationSeconds": 11.82,
+        "attempts": 5658,
+        "successes": 5658,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 478.698,
+        "latencyMs": {
+          "count": 5658,
+          "min": 1.632,
+          "mean": 22.071,
+          "p50": 17.249,
+          "p95": 41.955,
+          "p99": 167.334,
+          "max": 582.707
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "same",
+      "pairsRequested": 50,
+      "pairsOpened": 50,
+      "tcpConnectionsRequested": 100,
+      "tcpConnectionsOpened": 100,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 0.564,
+        "attempts": 100,
+        "successes": 100,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 177.462,
+        "latencyMs": {
+          "count": 100,
+          "min": 2.812,
+          "mean": 5.628,
+          "p50": 3.528,
+          "p95": 17.916,
+          "p99": 22.99,
+          "max": 25.498
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.063,
+        "attempts": 5415,
+        "successes": 5415,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 538.13,
+        "latencyMs": {
+          "count": 5415,
+          "min": 17.715,
+          "mean": 92.614,
+          "p50": 77.078,
+          "p95": 192.043,
+          "p99": 401.554,
+          "max": 942.815
+        }
+      },
+      "forward": {
+        "durationSeconds": 12.576,
+        "attempts": 5415,
+        "successes": 5415,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 430.591,
+        "latencyMs": {
+          "count": 5415,
+          "min": 1.688,
+          "mean": 45.676,
+          "p50": 36.517,
+          "p95": 93.699,
+          "p99": 256.399,
+          "max": 796.152
+        }
+      },
+      "reply": {
+        "durationSeconds": 12.581,
+        "attempts": 5415,
+        "successes": 5415,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 430.418,
+        "latencyMs": {
+          "count": 5415,
+          "min": 1.321,
+          "mean": 46.861,
+          "p50": 36.955,
+          "p95": 97.413,
+          "p99": 274.232,
+          "max": 818.358
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "same",
+      "pairsRequested": 100,
+      "pairsOpened": 100,
+      "tcpConnectionsRequested": 200,
+      "tcpConnectionsOpened": 200,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 1.162,
+        "attempts": 200,
+        "successes": 200,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 172.068,
+        "latencyMs": {
+          "count": 200,
+          "min": 2.622,
+          "mean": 5.807,
+          "p50": 3.203,
+          "p95": 21.631,
+          "p99": 23.724,
+          "max": 25.058
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.165,
+        "attempts": 5737,
+        "successes": 5737,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 564.381,
+        "latencyMs": {
+          "count": 5737,
+          "min": 40.753,
+          "mean": 175.407,
+          "p50": 149.562,
+          "p95": 365.345,
+          "p99": 666.009,
+          "max": 1218.648
+        }
+      },
+      "forward": {
+        "durationSeconds": 14.096,
+        "attempts": 5737,
+        "successes": 5737,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 407.009,
+        "latencyMs": {
+          "count": 5737,
+          "min": 3.704,
+          "mean": 88.118,
+          "p50": 71.325,
+          "p95": 191.959,
+          "p99": 404.694,
+          "max": 1011.672
+        }
+      },
+      "reply": {
+        "durationSeconds": 14.099,
+        "attempts": 5737,
+        "successes": 5737,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 406.901,
+        "latencyMs": {
+          "count": 5737,
+          "min": 6.255,
+          "mean": 87.218,
+          "p50": 70.482,
+          "p95": 194.552,
+          "p99": 443.615,
+          "max": 1123.54
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "same",
+      "pairsRequested": 200,
+      "pairsOpened": 200,
+      "tcpConnectionsRequested": 400,
+      "tcpConnectionsOpened": 400,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 2.92,
+        "attempts": 400,
+        "successes": 400,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 137.009,
+        "latencyMs": {
+          "count": 400,
+          "min": 2.794,
+          "mean": 7.294,
+          "p50": 3.358,
+          "p95": 21.637,
+          "p99": 24.471,
+          "max": 371.002
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.306,
+        "attempts": 5563,
+        "successes": 5563,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 539.776,
+        "latencyMs": {
+          "count": 5563,
+          "min": 51.707,
+          "mean": 364.749,
+          "p50": 303.651,
+          "p95": 808.256,
+          "p99": 1290.736,
+          "max": 1705.341
+        }
+      },
+      "forward": {
+        "durationSeconds": 18.682,
+        "attempts": 5563,
+        "successes": 5563,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 297.774,
+        "latencyMs": {
+          "count": 5563,
+          "min": 7.23,
+          "mean": 179.366,
+          "p50": 139.777,
+          "p95": 484.337,
+          "p99": 872.809,
+          "max": 1511.804
+        }
+      },
+      "reply": {
+        "durationSeconds": 18.687,
+        "attempts": 5563,
+        "successes": 5563,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 297.698,
+        "latencyMs": {
+          "count": 5563,
+          "min": 15.161,
+          "mean": 185.313,
+          "p50": 144.936,
+          "p95": 482.489,
+          "p99": 878.56,
+          "max": 1454.38
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "same",
+      "pairsRequested": 400,
+      "pairsOpened": 400,
+      "tcpConnectionsRequested": 800,
+      "tcpConnectionsOpened": 800,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 4.566,
+        "attempts": 800,
+        "successes": 800,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 175.21,
+        "latencyMs": {
+          "count": 800,
+          "min": 2.66,
+          "mean": 5.702,
+          "p50": 3.454,
+          "p95": 20.72,
+          "p99": 24.181,
+          "max": 25.782
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.534,
+        "attempts": 5968,
+        "successes": 5968,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 566.57,
+        "latencyMs": {
+          "count": 5968,
+          "min": 64.371,
+          "mean": 688.844,
+          "p50": 594.749,
+          "p95": 1409.647,
+          "p99": 2043.233,
+          "max": 3421.78
+        }
+      },
+      "forward": {
+        "durationSeconds": 23.453,
+        "attempts": 5968,
+        "successes": 5968,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 254.462,
+        "latencyMs": {
+          "count": 5968,
+          "min": 12.827,
+          "mean": 355.358,
+          "p50": 288.269,
+          "p95": 892.052,
+          "p99": 1485.618,
+          "max": 2689.261
+        }
+      },
+      "reply": {
+        "durationSeconds": 23.457,
+        "attempts": 5968,
+        "successes": 5968,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 254.421,
+        "latencyMs": {
+          "count": 5968,
+          "min": 3.331,
+          "mean": 333.418,
+          "p50": 266.697,
+          "p95": 801.028,
+          "p99": 1488.117,
+          "max": 2497.676
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "same",
+      "pairsRequested": 500,
+      "pairsOpened": 500,
+      "tcpConnectionsRequested": 1000,
+      "tcpConnectionsOpened": 1000,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 5.795,
+        "attempts": 1000,
+        "successes": 1000,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 172.553,
+        "latencyMs": {
+          "count": 1000,
+          "min": 2.538,
+          "mean": 5.792,
+          "p50": 3.214,
+          "p95": 22.365,
+          "p99": 24.592,
+          "max": 25.359
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.649,
+        "attempts": 5891,
+        "successes": 5891,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 553.183,
+        "latencyMs": {
+          "count": 5891,
+          "min": 63.125,
+          "mean": 877.839,
+          "p50": 781.41,
+          "p95": 1680.733,
+          "p99": 2619.813,
+          "max": 3273.513
+        }
+      },
+      "forward": {
+        "durationSeconds": 26.278,
+        "attempts": 5891,
+        "successes": 5891,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 224.184,
+        "latencyMs": {
+          "count": 5891,
+          "min": 17.354,
+          "mean": 455.956,
+          "p50": 383.956,
+          "p95": 1033.32,
+          "p99": 1719.119,
+          "max": 2666.208
+        }
+      },
+      "reply": {
+        "durationSeconds": 26.283,
+        "attempts": 5891,
+        "successes": 5891,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 224.139,
+        "latencyMs": {
+          "count": 5891,
+          "min": 3.171,
+          "mean": 421.817,
+          "p50": 350.364,
+          "p95": 1007.591,
+          "p99": 1592.826,
+          "max": 2606.762
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "cross",
+      "pairsRequested": 1,
+      "pairsOpened": 1,
+      "tcpConnectionsRequested": 2,
+      "tcpConnectionsOpened": 2,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 0.009,
+        "attempts": 2,
+        "successes": 2,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 214.025,
+        "latencyMs": {
+          "count": 2,
+          "min": 3.943,
+          "mean": 4.643,
+          "p50": 3.943,
+          "p95": 5.343,
+          "p99": 5.343,
+          "max": 5.343
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.006,
+        "attempts": 2161,
+        "successes": 2161,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 215.979,
+        "latencyMs": {
+          "count": 2161,
+          "min": 2.54,
+          "mean": 4.628,
+          "p50": 3.16,
+          "p95": 14.79,
+          "p99": 23.027,
+          "max": 23.974
+        }
+      },
+      "forward": {
+        "durationSeconds": 11.052,
+        "attempts": 2161,
+        "successes": 2161,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 195.522,
+        "latencyMs": {
+          "count": 2161,
+          "min": 1.085,
+          "mean": 2.139,
+          "p50": 1.381,
+          "p95": 10.366,
+          "p99": 12.591,
+          "max": 17.684
+        }
+      },
+      "reply": {
+        "durationSeconds": 11.054,
+        "attempts": 2161,
+        "successes": 2161,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 195.499,
+        "latencyMs": {
+          "count": 2161,
+          "min": 1.095,
+          "mean": 2.143,
+          "p50": 1.394,
+          "p95": 9.832,
+          "p99": 12.582,
+          "max": 14.101
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "cross",
+      "pairsRequested": 5,
+      "pairsOpened": 5,
+      "tcpConnectionsRequested": 10,
+      "tcpConnectionsOpened": 10,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 0.033,
+        "attempts": 10,
+        "successes": 10,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 302.039,
+        "latencyMs": {
+          "count": 10,
+          "min": 2.753,
+          "mean": 3.307,
+          "p50": 3.099,
+          "p95": 5.072,
+          "p99": 5.072,
+          "max": 5.072
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.027,
+        "attempts": 4446,
+        "successes": 4446,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 443.403,
+        "latencyMs": {
+          "count": 4446,
+          "min": 2.972,
+          "mean": 11.255,
+          "p50": 8.994,
+          "p95": 14.074,
+          "p99": 56.688,
+          "max": 495.061
+        }
+      },
+      "forward": {
+        "durationSeconds": 11.245,
+        "attempts": 4446,
+        "successes": 4446,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 395.363,
+        "latencyMs": {
+          "count": 4446,
+          "min": 1.27,
+          "mean": 7.84,
+          "p50": 5.677,
+          "p95": 10.472,
+          "p99": 53.572,
+          "max": 491.312
+        }
+      },
+      "reply": {
+        "durationSeconds": 11.248,
+        "attempts": 4446,
+        "successes": 4446,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 395.278,
+        "latencyMs": {
+          "count": 4446,
+          "min": 1.336,
+          "mean": 3.059,
+          "p50": 2.93,
+          "p95": 3.679,
+          "p99": 5.889,
+          "max": 21.383
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "cross",
+      "pairsRequested": 10,
+      "pairsOpened": 10,
+      "tcpConnectionsRequested": 20,
+      "tcpConnectionsOpened": 20,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 0.109,
+        "attempts": 20,
+        "successes": 20,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 183.384,
+        "latencyMs": {
+          "count": 20,
+          "min": 2.913,
+          "mean": 5.449,
+          "p50": 3.297,
+          "p95": 23.064,
+          "p99": 24.636,
+          "max": 24.636
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.034,
+        "attempts": 4436,
+        "successes": 4436,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 442.102,
+        "latencyMs": {
+          "count": 4436,
+          "min": 10.265,
+          "mean": 22.57,
+          "p50": 18.054,
+          "p95": 41.776,
+          "p99": 116.886,
+          "max": 558.196
+        }
+      },
+      "forward": {
+        "durationSeconds": 11.472,
+        "attempts": 4436,
+        "successes": 4436,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 386.693,
+        "latencyMs": {
+          "count": 4436,
+          "min": 7.35,
+          "mean": 19.336,
+          "p50": 14.815,
+          "p95": 38.605,
+          "p99": 113.819,
+          "max": 552.026
+        }
+      },
+      "reply": {
+        "durationSeconds": 11.474,
+        "attempts": 4436,
+        "successes": 4436,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 386.609,
+        "latencyMs": {
+          "count": 4436,
+          "min": 1.624,
+          "mean": 2.881,
+          "p50": 2.848,
+          "p95": 3.206,
+          "p99": 3.541,
+          "max": 14.92
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "cross",
+      "pairsRequested": 25,
+      "pairsOpened": 25,
+      "tcpConnectionsRequested": 50,
+      "tcpConnectionsOpened": 50,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 0.277,
+        "attempts": 50,
+        "successes": 50,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 180.813,
+        "latencyMs": {
+          "count": 50,
+          "min": 2.7,
+          "mean": 5.527,
+          "p50": 3.143,
+          "p95": 22.826,
+          "p99": 24.085,
+          "max": 24.085
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.069,
+        "attempts": 4400,
+        "successes": 4400,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 436.98,
+        "latencyMs": {
+          "count": 4400,
+          "min": 3.827,
+          "mean": 56.981,
+          "p50": 50.803,
+          "p95": 111.715,
+          "p99": 165.737,
+          "max": 329.319
+        }
+      },
+      "forward": {
+        "durationSeconds": 11.988,
+        "attempts": 4400,
+        "successes": 4400,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 367.043,
+        "latencyMs": {
+          "count": 4400,
+          "min": 1.701,
+          "mean": 53.639,
+          "p50": 47.544,
+          "p95": 108.292,
+          "p99": 162.393,
+          "max": 323.723
+        }
+      },
+      "reply": {
+        "durationSeconds": 11.99,
+        "attempts": 4400,
+        "successes": 4400,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 366.987,
+        "latencyMs": {
+          "count": 4400,
+          "min": 1.224,
+          "mean": 2.984,
+          "p50": 2.887,
+          "p95": 3.603,
+          "p99": 6.018,
+          "max": 14.615
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "cross",
+      "pairsRequested": 50,
+      "pairsOpened": 50,
+      "tcpConnectionsRequested": 100,
+      "tcpConnectionsOpened": 100,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 0.573,
+        "attempts": 100,
+        "successes": 100,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 174.459,
+        "latencyMs": {
+          "count": 100,
+          "min": 2.65,
+          "mean": 5.729,
+          "p50": 3.132,
+          "p95": 23.884,
+          "p99": 24.754,
+          "max": 24.784
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.111,
+        "attempts": 4505,
+        "successes": 4505,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 445.566,
+        "latencyMs": {
+          "count": 4505,
+          "min": 20.144,
+          "mean": 111.595,
+          "p50": 103.922,
+          "p95": 195.566,
+          "p99": 270.36,
+          "max": 447.186
+        }
+      },
+      "forward": {
+        "durationSeconds": 12.843,
+        "attempts": 4505,
+        "successes": 4505,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 350.762,
+        "latencyMs": {
+          "count": 4505,
+          "min": 11.163,
+          "mean": 97.171,
+          "p50": 93.39,
+          "p95": 161.222,
+          "p99": 226.393,
+          "max": 414.177
+        }
+      },
+      "reply": {
+        "durationSeconds": 12.846,
+        "attempts": 4505,
+        "successes": 4505,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 350.693,
+        "latencyMs": {
+          "count": 4505,
+          "min": 1.34,
+          "mean": 14.12,
+          "p50": 2.932,
+          "p95": 66.184,
+          "p99": 121.939,
+          "max": 306.024
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "cross",
+      "pairsRequested": 100,
+      "pairsOpened": 100,
+      "tcpConnectionsRequested": 200,
+      "tcpConnectionsOpened": 200,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 1.18,
+        "attempts": 200,
+        "successes": 200,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 169.444,
+        "latencyMs": {
+          "count": 200,
+          "min": 2.557,
+          "mean": 5.898,
+          "p50": 3.379,
+          "p95": 20.496,
+          "p99": 24.338,
+          "max": 24.795
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.205,
+        "attempts": 4432,
+        "successes": 4432,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 434.312,
+        "latencyMs": {
+          "count": 4432,
+          "min": 19.573,
+          "mean": 228.196,
+          "p50": 214.721,
+          "p95": 373.603,
+          "p99": 564.496,
+          "max": 1073.419
+        }
+      },
+      "forward": {
+        "durationSeconds": 14.795,
+        "attempts": 4432,
+        "successes": 4432,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 299.552,
+        "latencyMs": {
+          "count": 4432,
+          "min": 11.707,
+          "mean": 193.441,
+          "p50": 194.571,
+          "p95": 283.729,
+          "p99": 419.266,
+          "max": 1070.235
+        }
+      },
+      "reply": {
+        "durationSeconds": 14.797,
+        "attempts": 4432,
+        "successes": 4432,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 299.513,
+        "latencyMs": {
+          "count": 4432,
+          "min": 1.359,
+          "mean": 34.484,
+          "p50": 6.774,
+          "p95": 139.391,
+          "p99": 264.12,
+          "max": 910.057
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "cross",
+      "pairsRequested": 200,
+      "pairsOpened": 200,
+      "tcpConnectionsRequested": 400,
+      "tcpConnectionsOpened": 400,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 2.257,
+        "attempts": 400,
+        "successes": 400,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 177.236,
+        "latencyMs": {
+          "count": 400,
+          "min": 2.527,
+          "mean": 5.638,
+          "p50": 3.403,
+          "p95": 20.75,
+          "p99": 24.191,
+          "max": 24.841
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.304,
+        "attempts": 5091,
+        "successes": 5091,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 494.103,
+        "latencyMs": {
+          "count": 5091,
+          "min": 30.308,
+          "mean": 398.279,
+          "p50": 369.522,
+          "p95": 688.605,
+          "p99": 1401.124,
+          "max": 2201.176
+        }
+      },
+      "forward": {
+        "durationSeconds": 18.638,
+        "attempts": 5091,
+        "successes": 5091,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 273.154,
+        "latencyMs": {
+          "count": 5091,
+          "min": 7.302,
+          "mean": 293.972,
+          "p50": 276.67,
+          "p95": 505.224,
+          "p99": 959.999,
+          "max": 2088.841
+        }
+      },
+      "reply": {
+        "durationSeconds": 18.64,
+        "attempts": 5091,
+        "successes": 5091,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 273.121,
+        "latencyMs": {
+          "count": 5091,
+          "min": 2.258,
+          "mean": 104.155,
+          "p50": 75.653,
+          "p95": 263.476,
+          "p99": 608.347,
+          "max": 1842.189
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "cross",
+      "pairsRequested": 400,
+      "pairsOpened": 400,
+      "tcpConnectionsRequested": 800,
+      "tcpConnectionsOpened": 800,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 4.386,
+        "attempts": 800,
+        "successes": 800,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 182.382,
+        "latencyMs": {
+          "count": 800,
+          "min": 2.222,
+          "mean": 5.479,
+          "p50": 3.001,
+          "p95": 22.518,
+          "p99": 24.133,
+          "max": 24.893
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.636,
+        "attempts": 5643,
+        "successes": 5643,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 530.536,
+        "latencyMs": {
+          "count": 5643,
+          "min": 11.496,
+          "mean": 733.94,
+          "p50": 658.64,
+          "p95": 1409.562,
+          "p99": 2293.365,
+          "max": 3539.569
+        }
+      },
+      "forward": {
+        "durationSeconds": 23.888,
+        "attempts": 5643,
+        "successes": 5643,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 236.227,
+        "latencyMs": {
+          "count": 5643,
+          "min": 9.738,
+          "mean": 522.97,
+          "p50": 470.583,
+          "p95": 1008.337,
+          "p99": 1717.061,
+          "max": 3316.586
+        }
+      },
+      "reply": {
+        "durationSeconds": 23.89,
+        "attempts": 5643,
+        "successes": 5643,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 236.203,
+        "latencyMs": {
+          "count": 5643,
+          "min": 1.51,
+          "mean": 210.834,
+          "p50": 152.51,
+          "p95": 595.109,
+          "p99": 1167.567,
+          "max": 2901.243
+        }
+      }
+    },
+    {
+      "phase": "pingpong",
+      "mode": "cross",
+      "pairsRequested": 500,
+      "pairsOpened": 500,
+      "tcpConnectionsRequested": 1000,
+      "tcpConnectionsOpened": 1000,
+      "passesP95Threshold": false,
+      "open": {
+        "durationSeconds": 5.608,
+        "attempts": 1000,
+        "successes": 1000,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 178.304,
+        "latencyMs": {
+          "count": 1000,
+          "min": 2.172,
+          "mean": 5.604,
+          "p50": 3.111,
+          "p95": 22.165,
+          "p99": 23.98,
+          "max": 25.142
+        }
+      },
+      "rtt": {
+        "durationSeconds": 10.775,
+        "attempts": 4512,
+        "successes": 4512,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 418.74,
+        "latencyMs": {
+          "count": 4512,
+          "min": 20.958,
+          "mean": 1154.939,
+          "p50": 1032.703,
+          "p95": 2178.581,
+          "p99": 3225.42,
+          "max": 4875.716
+        }
+      },
+      "forward": {
+        "durationSeconds": 28.207,
+        "attempts": 4512,
+        "successes": 4512,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 159.963,
+        "latencyMs": {
+          "count": 4512,
+          "min": 16.079,
+          "mean": 806.716,
+          "p50": 732.376,
+          "p95": 1677.434,
+          "p99": 2371.95,
+          "max": 4179.622
+        }
+      },
+      "reply": {
+        "durationSeconds": 28.209,
+        "attempts": 4512,
+        "successes": 4512,
+        "failures": 0,
+        "successRatePercent": 100,
+        "errorCounts": {},
+        "throughputPerSecond": 159.952,
+        "latencyMs": {
+          "count": 4512,
+          "min": 3.128,
+          "mean": 348.021,
+          "p50": 245.187,
+          "p95": 1028.587,
+          "p99": 1807.795,
+          "max": 4019.1
+        }
+      }
+    },
+    {
+      "phase": "connection_stress",
+      "connectionsRequested": 100,
+      "durationSeconds": 2.581,
+      "attempts": 100,
+      "successes": 100,
+      "failures": 0,
+      "successRatePercent": 100,
+      "errorCounts": {},
+      "throughputPerSecond": 38.746,
+      "latencyMs": {
+        "count": 100,
+        "min": 2.655,
+        "mean": 5.501,
+        "p50": 3.33,
+        "p95": 20.999,
+        "p99": 24.746,
+        "max": 25.204
+      }
+    },
+    {
+      "phase": "connection_stress",
+      "connectionsRequested": 200,
+      "durationSeconds": 3.178,
+      "attempts": 200,
+      "successes": 200,
+      "failures": 0,
+      "successRatePercent": 100,
+      "errorCounts": {},
+      "throughputPerSecond": 62.924,
+      "latencyMs": {
+        "count": 200,
+        "min": 2.685,
+        "mean": 5.777,
+        "p50": 3.4,
+        "p95": 19.963,
+        "p99": 23.838,
+        "max": 24.391
+      }
+    },
+    {
+      "phase": "connection_stress",
+      "connectionsRequested": 400,
+      "durationSeconds": 4.332,
+      "attempts": 400,
+      "successes": 400,
+      "failures": 0,
+      "successRatePercent": 100,
+      "errorCounts": {},
+      "throughputPerSecond": 92.343,
+      "latencyMs": {
+        "count": 400,
+        "min": 2.731,
+        "mean": 5.706,
+        "p50": 3.351,
+        "p95": 22.043,
+        "p99": 24.041,
+        "max": 25.591
+      }
+    },
+    {
+      "phase": "connection_stress",
+      "connectionsRequested": 800,
+      "durationSeconds": 6.615,
+      "attempts": 800,
+      "successes": 800,
+      "failures": 0,
+      "successRatePercent": 100,
+      "errorCounts": {},
+      "throughputPerSecond": 120.934,
+      "latencyMs": {
+        "count": 800,
+        "min": 2.615,
+        "mean": 5.689,
+        "p50": 3.32,
+        "p95": 22.217,
+        "p99": 23.89,
+        "max": 25.154
+      }
+    },
+    {
+      "phase": "connection_stress",
+      "connectionsRequested": 1000,
+      "durationSeconds": 7.826,
+      "attempts": 1000,
+      "successes": 1000,
+      "failures": 0,
+      "successRatePercent": 100,
+      "errorCounts": {},
+      "throughputPerSecond": 127.778,
+      "latencyMs": {
+        "count": 1000,
+        "min": 2.652,
+        "mean": 5.756,
+        "p50": 3.342,
+        "p95": 21.976,
+        "p99": 24.175,
+        "max": 25.423
+      }
+    }
+  ],
+  "limits": {
+    "same": {
+      "lowerPass": 0,
+      "upperFail": 1,
+      "searched": false
+    },
+    "cross": {
+      "lowerPass": 0,
+      "upperFail": 1,
+      "searched": false
+    }
+  },
+  "finalOnline": {
+    "chat1": 0,
+    "chat2": 0,
+    "total": 0
+  },
+  "finishedAt": "2026-11-06T12:41:43.559Z",
+  "durationSeconds": 309.691
+}

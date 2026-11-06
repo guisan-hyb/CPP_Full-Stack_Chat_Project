@@ -125,6 +125,7 @@ server/*/config.ini
 server/VerifyServer/config.json
 logs/
 *.log
+perf-run/
 
 # ===============================
 # 11. 本地求职准备（不进入公开仓库）
