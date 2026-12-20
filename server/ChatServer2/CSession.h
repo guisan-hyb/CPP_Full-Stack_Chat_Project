@@ -24,10 +24,13 @@ public:
 	void Send(std::string& msg, short msg_id);
 	void Close();
 
+	void NotifyOffline(int uid);
+
 private:
 	void DoWrite();
 	void HandleReadHead(boost::system::error_code, std::size_t bytes_transferred, std::shared_ptr<CSession> _self_shared);
 	void HandleReadMsg(boost::system::error_code, std::size_t bytes_transferred, std::shared_ptr<CSession> _self_shared);
+	void ArmCloseDeadline();
 
 private:
 	net::ip::tcp::socket _socket;
@@ -38,9 +41,11 @@ private:
 	std::shared_ptr<RecvNode> _recv_head_node;
 	std::shared_ptr<RecvNode> _recv_msg_node;
 	std::queue<std::shared_ptr<SendNode>> _send_que;
-
-	std::atomic<bool> _b_stop;
 	std::mutex _send_mtx;
+
+	std::atomic<bool> _b_stop; // 会话正在关闭
+	std::atomic<bool> _close_after_write; // 明确的关闭意图 -> 发送队列排空后关闭
+	net::steady_timer _close_deadline;
 };
 
 

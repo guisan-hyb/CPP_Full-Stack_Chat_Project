@@ -1,6 +1,8 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "tcpmgr.h"
+#include <QMessageBox>
+#include <QCoreApplication>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -21,6 +23,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     //连接创建聊天界面信号
     connect(TcpMgr::GetInstance().get(),&TcpMgr::sig_switch_chatDlg,this,&MainWindow::SlotSwitchChat);
+    connect(TcpMgr::GetInstance().get(), &TcpMgr::sig_kicked_offline,
+            this, &MainWindow::SlotKickedOffline);
 
     // test:
     // emit TcpMgr::GetInstance()->sig_switch_chatDlg();
@@ -111,5 +115,12 @@ void MainWindow::SlotSwitchChat()
 
     this->setMinimumSize(QSize(1050,900));
     this->setMaximumSize(QWIDGETSIZE_MAX,QWIDGETSIZE_MAX);
+}
+
+void MainWindow::SlotKickedOffline()
+{
+    QMessageBox::information(this, tr("下线提示"),
+                             tr("同账号异地登录，该终端下线！"));
+    QCoreApplication::quit();
 }
 

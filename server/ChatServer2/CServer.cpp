@@ -26,36 +26,18 @@ void CServer::ClearSession(const std::string& session_id)
 	if (it == _sessions.end()) return;
 
 	int uid = it->second->GetUserId();
-	std::string server_name = ConfigMgr::GetInst()["SelfServer"]["Name"];
-
-	// 排除自己, 本机是否还有该uid的其他会话(同机多开同一账号,或者同一连接重登过)
-	bool has_other_local = false;
-	if (uid > 0) {
-		for (auto& kv : _sessions) {
-			if (kv.first == session_id) continue;
-			if (kv.second->GetUserId() == uid) {
-				has_other_local = true;
-				break;
-			}
-		}
-	}
-
 	_sessions.erase(it);
-	if (uid <= 0) return; // 0 只存在于"连接已建立、但登录还没成功"这段区间里
 
-	UserMgr::GetInst()->RmvUserSession(uid);
+	// 未登录连接直接返回
+	if (uid <= 0) return;// 0 只存在于"连接已建立、但登录还没成功"这段区间里
+
+	UserMgr::GetInst()->RmvUserSession(uid, session_id);
 
 	long long conn_count = 0;
+	std::string server_name = ConfigMgr::GetInst()["SelfServer"]["Name"];
 	if (!RedisMgr::GetInst()->HIncrBy(std::string(LOGIN_COUNT), server_name, -1, conn_count)) {
 		std::cerr << "failed to decrement login count for " << server_name << std::endl;
 	}
-
-	// uip_: 该字段只有在 "这条会话真的登陆过"+"归属还是我这台"+"本机没有该uid的其他会话" 时才删除
-	if (has_other_local) return;
-	std::string cur_owner;
-	if (!RedisMgr::GetInst()->Get(std::string(USERIPPREFIX) + std::to_string(uid), cur_owner)) return;
-	if (cur_owner != server_name) return;
-	RedisMgr::GetInst()->Del(std::string(USERIPPREFIX) + std::to_string(uid));
 }
 
 void CServer::StartAccept()

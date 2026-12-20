@@ -5,6 +5,7 @@
 #include "RedisMgr.h"
 #include "const.h"
 #include "ChatServiceImpl.h"
+#include "LogicSystem.h"
 
 int main() {
 	auto& cfg = ConfigMgr::GetInst();
@@ -44,7 +45,9 @@ int main() {
 		});
 
 		auto port_str = cfg["SelfServer"]["Port"];
-		CServer s(ioc, std::stoi(port_str));
+		std::shared_ptr<CServer> s = std::make_shared<CServer>(ioc, std::stoi(port_str));
+		// 将CServer注册给逻辑类方便以后清除连接
+		LogicSystem::GetInst()->SetServer(s);
 
 		ioc.run();
 

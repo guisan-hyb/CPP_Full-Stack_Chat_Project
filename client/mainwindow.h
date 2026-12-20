@@ -44,5 +44,6 @@ public slots:
     void SlotSwitchReset();
     void SlotSwitchLoginFromReset();
     void SlotSwitchChat();
+    void SlotKickedOffline();
 };
 #endif // MAINWINDOW_H

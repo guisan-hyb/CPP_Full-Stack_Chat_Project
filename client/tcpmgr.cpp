@@ -9,7 +9,7 @@ TcpMgr::~TcpMgr()
 }
 
 TcpMgr::TcpMgr()
-    : _host(""), _port(0), _b_recv_pending(false), _b_connected(false), _message_id(0), _message_len(0)
+    : _host(""), _port(0), _b_recv_pending(false), _b_connected(false), _kicked(false), _message_id(0), _message_len(0)
 {
     QObject::connect(&_socket,&QTcpSocket::connected,this,[this](){
         _b_connected = true;
@@ -77,7 +77,7 @@ TcpMgr::TcpMgr()
 
         const bool was_connected = _b_connected;
         _b_connected = false;
-        if (was_connected) {
+        if (was_connected && !_kicked) {
             emit sig_conn_lost();
         }
     });
@@ -377,6 +377,31 @@ void TcpMgr::initHandlers()
                                                      jsonObj["to_uid"].toInt(),jsonObj["text_array"].toArray());
         emit sig_text_chat_msg(msg_ptr);
     };
+
+    _handlers[ReqId::ID_NOTIFY_OFF_LINE_REQ] = [this](ReqId id, int len, QByteArray data) {
+        Q_UNUSED(len);
+        qDebug() << "handle id is " << id << " data is " << data;
+
+        QJsonDocument jsonDoc = QJsonDocument::fromJson(data);
+        if (jsonDoc.isNull() || !jsonDoc.isObject()) {
+            qWarning() << "Failed to parse offline notification";
+            return;
+        }
+
+        QJsonObject jsonObj = jsonDoc.object();
+        if (!jsonObj.contains("error") ||
+            jsonObj["error"].toInt() != ErrorCodes::SUCCESS) {
+            qWarning() << "Invalid offline notification:" << jsonObj;
+            return;
+        }
+
+        if (_kicked) {
+            return;
+        }
+
+        _kicked = true;
+        emit sig_kicked_offline();
+    };
 }
 
 void TcpMgr::handleMsg(ReqId id, int len, QByteArray data)
@@ -399,6 +424,7 @@ void TcpMgr::slot_tcp_connect(ServerInfo si)
     _buffer.clear();
     _b_recv_pending = false;
     _b_connected = false;
+    _kicked = false;
     _socket.connectToHost(_host,_port);
 }
 

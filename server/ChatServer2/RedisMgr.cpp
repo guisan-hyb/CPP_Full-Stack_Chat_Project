@@ -1,7 +1,11 @@
 #include "RedisMgr.h"
 #include "ConfigMgr.h"
+#include "const.h"
+
 #include <iostream>
 #include <chrono>
+#include <boost/uuid/uuid_io.hpp>
+#include <boost/uuid/uuid_generators.hpp>
 
 RedisMgr::RedisMgr() {
 	auto& cfg = ConfigMgr::GetInst();
@@ -86,6 +90,21 @@ bool RedisMgr::SetWithExpire(const std::string& key, const std::string& value, s
 		return false;
 	}
 }
+
+bool RedisMgr::SetNxWithExpire(const std::string& key, const std::string& val, std::chrono::seconds ttl)
+{
+	try {
+		if (ttl.count() <= 0) return false;
+
+		return _redis->set(key, val, ttl, sw::redis::UpdateType::NOT_EXIST);
+	}
+	catch (const std::exception& e) {
+		std::cerr << "SET NX error: " << e.what() << std::endl;
+		return false;
+	}
+}
+
+
 
 bool RedisMgr::Del(const std::string& key)
 {
@@ -227,6 +246,50 @@ bool RedisMgr::HDel(const std::string& key, const std::string& field)
 		return true;
 	}
 	catch (const std::exception&) {
+		return false;
+	}
+}
+
+
+std::string RedisMgr::acquireLock(const std::string& lockName, int lockTimeout, int acquireTimeOut)
+{
+	boost::uuids::uuid a_uuid = boost::uuids::random_generator()();
+	std::string identifier = boost::uuids::to_string(a_uuid);
+
+	std::string lockKey = std::string(LOCK_PREFIX) + lockName;
+	std::chrono::steady_clock::time_point deadline = std::chrono::steady_clock::now() + std::chrono::seconds(acquireTimeOut);
+
+	while (true) {
+		if (SetNxWithExpire(lockKey, identifier, std::chrono::seconds(lockTimeout))) {
+			return identifier;
+		}
+
+		if (std::chrono::steady_clock::now() >= deadline) {
+			return "";
+		}
+
+		std::this_thread::sleep_for(std::chrono::milliseconds(1));
+	}
+}
+
+bool RedisMgr::releaseLock(const std::string& lockName, const std::string& identifier)
+{
+	std::string lockKey = std::string(LOCK_PREFIX) + lockName;
+
+	static constexpr const char* lua_script = R"lua(
+	if redis.call('get', KEYS[1]) == ARGV[1] then
+		return redis.call('del', KEYS[1])
+	else
+	    return 0
+	end
+	)lua";
+
+	try {
+		long long removed = _redis->eval<long long>(lua_script, { lockKey }, { identifier });
+		return removed == 1;
+	}
+	catch (const std::exception& e) {
+		std::cerr << "EVAL error: " << e.what() << std::endl;
 		return false;
 	}
 }

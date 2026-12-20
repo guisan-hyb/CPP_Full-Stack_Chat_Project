@@ -22,6 +22,7 @@ class LogicSystem : public Singleton<LogicSystem>
 public:
 	~LogicSystem();
 	void PostMsgToQue(std::shared_ptr<LogicNode> msg);
+	void SetServer(std::shared_ptr<CServer> p_server);
 
 private:
 	LogicSystem();
@@ -49,4 +50,5 @@ private:
 	std::chrono::seconds _user_profile_ttl{600};
 
 	std::unordered_map<short, FuncCallBack> _func_callbacks;
+	std::shared_ptr<CServer> _p_server;
 };

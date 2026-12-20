@@ -14,6 +14,7 @@ public:
 	bool Get(const std::string& key, std::string& val);
 	bool Set(const std::string& key, const std::string& val);
 	bool SetWithExpire(const std::string& key, const std::string& val, std::chrono::seconds ttl);
+	bool SetNxWithExpire(const std::string& key, const std::string& val, std::chrono::seconds ttl);
 	bool Del(const std::string& key);
 	bool ExistsKey(const std::string& key);
 
@@ -27,6 +28,10 @@ public:
 	std::string HGet(const std::string& key, const std::string& hkey);
 	bool HIncrBy(const std::string& key, const std::string& field, long long increment, long long& value);
 	bool HDel(const std::string& key, const std::string& field);
+
+	// 分布式锁
+	std::string acquireLock(const std::string& lockName, int lockTimeout, int acquireTimeOut);
+	bool releaseLock(const std::string& lockName, const std::string& identifier);
 
 	void Close() {
 		_redis.reset();

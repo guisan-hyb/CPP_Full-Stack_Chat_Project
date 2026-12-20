@@ -7,11 +7,11 @@
 #include "ConfigMgr.h"
 #include "UserMgr.h"
 #include "ChatGrpcClient.h"
-
+#include "CServer.h"
 
 
 LogicSystem::LogicSystem()
-	: _b_stop(false)
+	: _b_stop(false), _p_server(nullptr)
 {
 	const auto ttl_config = ConfigMgr::GetInst()["Cache"]["UserProfileTtlSeconds"];
 	if (!ttl_config.empty()) {
@@ -45,6 +45,11 @@ void LogicSystem::PostMsgToQue(std::shared_ptr<LogicNode> msg)
 		ulk.unlock();
 		_cond.notify_one();
 	}
+}
+
+void LogicSystem::SetServer(std::shared_ptr<CServer> p_server)
+{
+	_p_server = p_server;
 }
 
 void LogicSystem::DealMsg()
@@ -227,6 +232,40 @@ void LogicSystem::HandleChatLogin(std::shared_ptr<CSession> sess, const short& m
 		root["friend_list"] = friend_array;
 
 
+		// 此处添加分布式锁，让该线程独占登录
+		auto lock_key = uid_str;
+		auto identifier = RedisMgr::GetInst()->acquireLock(lock_key, LOCK_TIME_OUT, ACQUIRE_TIME_OUT);
+		// 先判断一下是否获取到了分布式锁
+		if (identifier.empty()) return;
+
+		// 利用Defer解锁
+		Defer redis_lock_guard([this, lock_key, identifier]() {
+			RedisMgr::GetInst()->releaseLock(lock_key, identifier);
+		});
+
+		//此处判断该用户是否在别处或者本服务器登录
+		std::string uid_ip_value = "";
+		auto uid_ip_key = std::string(USERIPPREFIX) + uid_str;
+		bool b_ip = RedisMgr::GetInst()->Get(uid_ip_key, uid_ip_value);
+		if (b_ip) {
+			// 获取当前服务器ip信息
+			auto self_name = ConfigMgr::GetInst()["SelfServer"]["Name"];
+			if (uid_ip_value == self_name) {
+				// 查找旧有的连接
+				auto old_session = UserMgr::GetInst()->GetSession(uid);
+
+				// 此处应发送踢人消息
+				if (old_session) {
+					old_session->NotifyOffline(uid);
+					// 清除旧的连接
+					_p_server->ClearSession(old_session->GetSessionId());
+				}
+			}
+			else { // 如果不是本服务器，则通知grpc通知其他服务器踢掉
+
+			}
+		}
+
 		// 处理该新连接：
 		auto server_name = ConfigMgr::GetInst()["SelfServer"]["Name"];
 		long long conn_count = 0;
@@ -244,6 +283,9 @@ void LogicSystem::HandleChatLogin(std::shared_ptr<CSession> sess, const short& m
 			root["error"] = ErrorCodes::RPC_Failed;
 			return;
 		}
+
+		std::string uid_session_key = std::string(USER_SESSION_PREFIX) + std::string(uid_str);
+		RedisMgr::GetInst()->Set(uid_session_key, sess->GetSessionId());
 
 		// session绑定用户id
 		sess->SetUserId(uid);
