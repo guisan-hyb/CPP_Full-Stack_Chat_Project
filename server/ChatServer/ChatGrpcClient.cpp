@@ -120,6 +120,41 @@ TextChatMsgRsp ChatGrpcClient::NotifyTextChatMsg(const std::string& server_ip, c
 	return rsp;
 }
 
+KickUserRsp ChatGrpcClient::NotifyKickUser(const std::string& server_ip, const KickUserReq& req)
+{
+	// 此处已经跨服踢人 -> 已经加锁了，无需再加分布式锁，否则会造成死锁
+
+	KickUserRsp rsp;
+	rsp.set_error(ErrorCodes::Success);
+	rsp.set_uid(req.uid());
+
+	auto find_iter = _pools.find(server_ip);
+	if (find_iter == _pools.end()) {
+		rsp.set_error(ErrorCodes::RPC_Failed);
+		return rsp;
+	}
+
+	auto& pool = find_iter->second;
+	ClientContext context;
+	auto stub = pool->GetConnection();
+	if (!stub) {
+		rsp.set_error(ErrorCodes::RPC_Failed);
+		return rsp;
+	}
+	Status status = stub->NotifyKickUser(&context, req, &rsp);
+
+	Defer defer_process_returnSource([&stub, &pool, this]() {
+		pool->ReturnConnection(std::move(stub));
+	});
+
+	if (!status.ok()) {
+		rsp.set_error(ErrorCodes::RPC_Failed);
+		return rsp;
+	}
+
+	return rsp;
+}
+
 bool ChatGrpcClient::GetBaseInfo(const std::string& base_key, int uid, std::shared_ptr<UserInfo>& user_info)
 {
 	return false;

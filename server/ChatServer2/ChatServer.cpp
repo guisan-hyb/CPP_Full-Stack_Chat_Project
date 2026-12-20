@@ -14,7 +14,15 @@ int main() {
 	try {
 		auto pool = AsioIOServicePool::GetInst();
 		// 将登录数设置为 0 
-		RedisMgr::GetInst()->HSet(std::string(LOGIN_COUNT), server_name, "0");
+		RedisMgr::GetInst()->InitCount(server_name);
+		Defer defer([server_name]() {
+			RedisMgr::GetInst()->HDel(std::string(LOGIN_COUNT), server_name);
+			RedisMgr::GetInst()->Close();
+		});
+
+		net::io_context ioc;
+		auto port_str = cfg["SelfServer"]["Port"];
+		std::shared_ptr<CServer> s = std::make_shared<CServer>(ioc, std::stoi(port_str));
 
 		// 定义一个GrpcServer
 		std::string server_address(cfg["SelfServer"]["Host"] + ":" + cfg["SelfServer"]["RPCPort"]);
@@ -23,6 +31,7 @@ int main() {
 		// 监听端口和添加服务
 		builder.AddListeningPort(server_address, grpc::InsecureServerCredentials());
 		builder.RegisterService(&service);
+		service.RegisterServer(s);
 		// 构建并启动gRPC服务器
 		std::unique_ptr<Server> server(builder.BuildAndStart());
 		if (!server) {
@@ -34,25 +43,20 @@ int main() {
 		// 单独一个线程处理grpc服务
 		std::thread grpc_server_thread([&server]() {
 			server->Wait();
-			});
+		});
 
-		net::io_context ioc;
 		net::signal_set signals(ioc, SIGINT, SIGTERM);
 		signals.async_wait([&ioc, pool, &server](auto, auto) {
 			ioc.stop();
 			pool->Stop();
 			server->Shutdown();
-			});
+		});
 
-		auto port_str = cfg["SelfServer"]["Port"];
-		std::shared_ptr<CServer> s = std::make_shared<CServer>(ioc, std::stoi(port_str));
 		// 将CServer注册给逻辑类方便以后清除连接
 		LogicSystem::GetInst()->SetServer(s);
 
 		ioc.run();
 
-		RedisMgr::GetInst()->HDel(std::string(LOGIN_COUNT), server_name);
-		RedisMgr::GetInst()->Close();
 		grpc_server_thread.join();
 	}
 	catch (std::exception& e) {

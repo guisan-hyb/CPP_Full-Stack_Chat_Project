@@ -130,6 +130,26 @@ Status ChatServiceImpl::NotifyTextChatMsg(ServerContext* context, const TextChat
 	return Status::OK;
 }
 
+Status ChatServiceImpl::NotifyKickUser(ServerContext* context, const KickUserReq* request, KickUserRsp* response)
+{
+	// 查找用户是否在本服务器
+	auto uid = request->uid();
+	auto session = UserMgr::GetInst()->GetSession(uid);
+
+	response->set_error(ErrorCodes::Success);
+	response->set_uid(request->uid());
+
+	// 用户不在内存中则直接返回
+	if (session == nullptr) return Status::OK;
+
+	// 在内存中则直接发送通知对方
+	session->NotifyOffline(uid);
+	// 清除旧的连接
+	_p_server->ClearSession(session->GetSessionId());
+
+	return Status::OK;
+}
+
 bool ChatServiceImpl::GetBaseInfo(const std::string& base_key, int uid, std::shared_ptr<UserInfo>& user_info) {
 	// 1. try redis cache first
 	std::string info_str = "";
@@ -206,6 +226,6 @@ void ChatServiceImpl::CacheUserProfile(const std::shared_ptr<UserInfo>& user_inf
 
 void ChatServiceImpl::RegisterServer(std::shared_ptr<CServer> p_server)
 {
-
+	_p_server = p_server;
 }
 

@@ -32,6 +32,10 @@ public:
 	// 分布式锁
 	std::string acquireLock(const std::string& lockName, int lockTimeout, int acquireTimeOut);
 	bool releaseLock(const std::string& lockName, const std::string& identifier);
+	void IncreaseCount(const std::string& server_name);
+	void DecreaseCount(const std::string& server_name);
+	void InitCount(const std::string& server_name);
+	void DelCount(const std::string& server_name);
 
 	void Close() {
 		_redis.reset();

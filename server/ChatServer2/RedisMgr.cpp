@@ -260,7 +260,7 @@ std::string RedisMgr::acquireLock(const std::string& lockName, int lockTimeout, 
 	std::chrono::steady_clock::time_point deadline = std::chrono::steady_clock::now() + std::chrono::seconds(acquireTimeOut);
 
 	while (true) {
-		if (SetNxWithExpire(lockKey, identifier, std::chrono::seconds(lockTimeout))) {
+		if (SetNxWithExpire(lockKey,identifier,std::chrono::seconds(lockTimeout))) {
 			return identifier;
 		}
 
@@ -280,7 +280,7 @@ bool RedisMgr::releaseLock(const std::string& lockName, const std::string& ident
 	if redis.call('get', KEYS[1]) == ARGV[1] then
 		return redis.call('del', KEYS[1])
 	else
-	    return 0
+		return 0
 	end
 	)lua";
 
@@ -294,3 +294,97 @@ bool RedisMgr::releaseLock(const std::string& lockName, const std::string& ident
 	}
 }
 
+void RedisMgr::IncreaseCount(const std::string& server_name)
+{
+	long long count = 0;
+	if (!RedisMgr::GetInst()->HIncrBy(std::string(LOGIN_COUNT), server_name, 1, count)) {
+		std::cerr << "failed to increase login count for " << server_name << std::endl;
+	}
+}
+
+void RedisMgr::DecreaseCount(const std::string& server_name)
+{
+	long long count = 0;
+	if (!RedisMgr::GetInst()->HIncrBy(std::string(LOGIN_COUNT), server_name, -1, count)) {
+		std::cerr << "failed to decrease login count for " << server_name << std::endl;
+	}
+	else if (count < 0) {
+		std::cerr << "login count became negative for " << server_name << ": " << count << std::endl;
+	}
+}
+
+void RedisMgr::InitCount(const std::string& server_name)
+{
+	RedisMgr::GetInst()->HSet(std::string(LOGIN_COUNT), server_name, "0");
+}
+
+void RedisMgr::DelCount(const std::string& server_name)
+{
+	RedisMgr::GetInst()->HDel(std::string(LOGIN_COUNT), server_name);
+}
+
+
+/*
+void RedisMgr::IncreaseCount(const std::string& server_name)
+{
+	auto lock_key = std::string(LOCK_COUNT);
+	auto identifier = RedisMgr::GetInst()->acquireLock(lock_key, LOCK_TIME_OUT, ACQUIRE_TIME_OUT);
+	Defer redis_lock_guard([this, lock_key, identifier]() {
+		RedisMgr::GetInst()->releaseLock(lock_key, identifier);
+	});
+
+	// 将登陆数量增加
+	auto rd_res = RedisMgr::GetInst()->HGet(std::string(LOGIN_COUNT), server_name);
+	int count = 0;
+	if (!rd_res.empty()) {
+		count = std::stoi(rd_res);
+	}
+
+	count++;
+	auto count_str = std::to_string(count);
+	RedisMgr::GetInst()->HSet(std::string(LOGIN_COUNT), server_name, count_str);
+}
+
+void RedisMgr::DecreaseCount(const std::string& server_name)
+{
+	auto lock_key = std::string(LOCK_COUNT);
+	auto identifier = RedisMgr::GetInst()->acquireLock(lock_key, LOCK_TIME_OUT, ACQUIRE_TIME_OUT);
+	Defer redis_lock_guard([this, lock_key, identifier]() {
+		RedisMgr::GetInst()->releaseLock(lock_key, identifier);
+		});
+
+	// 将登陆数量减少
+	auto rd_res = RedisMgr::GetInst()->HGet(std::string(LOGIN_COUNT), server_name);
+	int count = 0;
+	if (!rd_res.empty()) {
+		count = std::stoi(rd_res);
+		if (count > 0) count--;
+	}
+
+	auto count_str = std::to_string(count);
+	RedisMgr::GetInst()->HSet(std::string(LOGIN_COUNT), server_name, count_str);
+}
+
+void RedisMgr::InitCount(const std::string& server_name)
+{
+	auto lock_key = std::string(LOCK_COUNT);
+	auto identifier = RedisMgr::GetInst()->acquireLock(lock_key, LOCK_TIME_OUT, ACQUIRE_TIME_OUT);
+	Defer redis_lock_guard([this, lock_key, identifier]() {
+		RedisMgr::GetInst()->releaseLock(lock_key, identifier);
+	});
+
+	RedisMgr::GetInst()->HSet(std::string(LOGIN_COUNT), server_name, "0");
+}
+
+void RedisMgr::DelCount(const std::string& server_name)
+{
+	auto lock_key = std::string(LOCK_COUNT);
+	auto identifier = RedisMgr::GetInst()->acquireLock(lock_key, LOCK_TIME_OUT, ACQUIRE_TIME_OUT);
+	Defer redis_lock_guard([this, lock_key, identifier]() {
+		RedisMgr::GetInst()->releaseLock(lock_key, identifier);
+		});
+
+	RedisMgr::GetInst()->HDel(std::string(LOGIN_COUNT), server_name);
+}
+
+*/

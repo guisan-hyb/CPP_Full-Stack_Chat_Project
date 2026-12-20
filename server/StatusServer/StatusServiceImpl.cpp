@@ -4,6 +4,7 @@
 #include <boost/uuid/uuid_io.hpp>        // 如果需要将 uuid 转成字符串输出，需要这个
 #include "ConfigMgr.h"
 #include "RedisMgr.h"
+#include "const.h"
 
 // 辅助函数：生成唯一token
 std::string generate_unique_string() {
@@ -107,6 +108,7 @@ ChatServer StatusServiceImpl::getChatServer()
 
 	std::lock_guard<std::mutex> lk(_server_mtx);
 	auto min_server = _servers.begin()->second;
+
 	auto count_str = RedisMgr::GetInst()->HGet(std::string(LOGIN_COUNT), min_server.name);
 
 	if (count_str.empty()) {

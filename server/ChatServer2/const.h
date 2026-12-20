@@ -19,6 +19,7 @@ enum ErrorCodes {
 	LOAD_CHAT_FAILED = 1013, //加载聊天失败
 	Database_Failed = 1014, //数据库操作失败
 	Friend_Required = 1015, //发送双方不是好友
+	Lock_Failed = 1016, //获取分布式锁失败
 };
 
 

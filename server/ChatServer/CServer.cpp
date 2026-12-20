@@ -33,11 +33,8 @@ void CServer::ClearSession(const std::string& session_id)
 
 	UserMgr::GetInst()->RmvUserSession(uid, session_id);
 
-	long long conn_count = 0;
 	std::string server_name = ConfigMgr::GetInst()["SelfServer"]["Name"];
-	if (!RedisMgr::GetInst()->HIncrBy(std::string(LOGIN_COUNT), server_name, -1, conn_count)) {
-		std::cerr << "failed to decrement login count for " << server_name << std::endl;
-	}
+	RedisMgr::GetInst()->DecreaseCount(server_name);
 }
 
 void CServer::StartAccept()

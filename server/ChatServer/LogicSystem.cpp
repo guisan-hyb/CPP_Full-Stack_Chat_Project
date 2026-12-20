@@ -236,7 +236,10 @@ void LogicSystem::HandleChatLogin(std::shared_ptr<CSession> sess, const short& m
 		auto lock_key = uid_str;
 		auto identifier = RedisMgr::GetInst()->acquireLock(lock_key, LOCK_TIME_OUT, ACQUIRE_TIME_OUT);
 		// 先判断一下是否获取到了分布式锁
-		if (identifier.empty()) return;
+		if (identifier.empty()) {
+			root["error"] = ErrorCodes::Lock_Failed;
+			return;
+		}
 
 		// 利用Defer解锁
 		Defer redis_lock_guard([this, lock_key, identifier]() {
@@ -250,36 +253,37 @@ void LogicSystem::HandleChatLogin(std::shared_ptr<CSession> sess, const short& m
 		if (b_ip) {
 			// 获取当前服务器ip信息
 			auto self_name = ConfigMgr::GetInst()["SelfServer"]["Name"];
-			if (uid_ip_value == self_name) {
-				// 查找旧有的连接
-				auto old_session = UserMgr::GetInst()->GetSession(uid);
-
-				// 此处应发送踢人消息
-				if (old_session) {
-					old_session->NotifyOffline(uid);
-					// 清除旧的连接
-					_p_server->ClearSession(old_session->GetSessionId());
+			if (uid_ip_value != self_name) {
+				// 如果不是本服务器，则通知grpc通知其他服务器踢掉
+				// 发送通知
+				KickUserReq kick_req;
+				kick_req.set_uid(uid);
+				auto rsp = ChatGrpcClient::GetInst()->NotifyKickUser(uid_ip_value, kick_req);
+				if (rsp.error()) {
+					root["error"] = ErrorCodes::RPC_Failed;
+					return;
 				}
 			}
-			else { // 如果不是本服务器，则通知grpc通知其他服务器踢掉
+		}
 
-			}
+		// 无论归属记录指向哪里，都先清理当前服务器上的旧会话
+		auto old_session = UserMgr::GetInst()->GetSession(uid);
+
+		// 此处应发送踢人消息
+		if (old_session) {
+			old_session->NotifyOffline(uid);
+			// 清除旧的连接
+			_p_server->ClearSession(old_session->GetSessionId());
 		}
 
 		// 处理该新连接：
 		auto server_name = ConfigMgr::GetInst()["SelfServer"]["Name"];
-		long long conn_count = 0;
-		if (!RedisMgr::GetInst()->HIncrBy(std::string(LOGIN_COUNT), server_name, 1, conn_count)) {
-			root["error"] = ErrorCodes::RPC_Failed;
-			return;
-		}
-		std::cout << "server " << server_name << " login count is " << conn_count << std::endl;
+		RedisMgr::GetInst()->IncreaseCount(server_name);
 
 		// 为用户设置登录 ip server 的名字
 		std::string ip_key = std::string(USERIPPREFIX) + uid_str;
 		if (!RedisMgr::GetInst()->Set(ip_key, server_name)) {
-			long long rollback_count = 0;
-			RedisMgr::GetInst()->HIncrBy(std::string(LOGIN_COUNT), server_name, -1, rollback_count);
+			RedisMgr::GetInst()->DecreaseCount(server_name);
 			root["error"] = ErrorCodes::RPC_Failed;
 			return;
 		}

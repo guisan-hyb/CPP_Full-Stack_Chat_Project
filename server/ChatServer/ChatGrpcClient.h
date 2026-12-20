@@ -31,6 +31,9 @@ using message::TextChatMsgReq;
 using message::TextChatMsgRsp;
 using message::TextChatData;
 
+using message::KickUserReq;
+using message::KickUserRsp;
+
 
 class ChatConnPool {
 public:
@@ -99,6 +102,7 @@ public:
 	AddFriendRsp NotifyAddFriend(const std::string& server_ip, const AddFriendReq& req);
 	AuthFriendRsp NotifyAuthFriend(const std::string& server_ip, const AuthFriendReq& req);
 	TextChatMsgRsp NotifyTextChatMsg(const std::string& server_ip, const TextChatMsgReq& req);
+	KickUserRsp NotifyKickUser(const std::string& server_ip, const KickUserReq& req);
 	bool GetBaseInfo(const std::string& base_key, int uid, std::shared_ptr<UserInfo>& user_info);
 
 private:
