@@ -132,6 +132,15 @@ ChatDialog::ChatDialog(QWidget *parent)
     // 连接对端消息通知
     connect(TcpMgr::GetInstance().get(),&TcpMgr::sig_text_chat_msg,this,&ChatDialog::slot_text_chat_msg);
     connect(TcpMgr::GetInstance().get(), &TcpMgr::sig_conn_lost, this, &ChatDialog::slot_conn_lost);
+    connect(TcpMgr::GetInstance().get(), &TcpMgr::sig_reconnecting, this,
+            [this](int, int) {
+        ui->chat_page->setEnabled(false);
+    });
+    connect(TcpMgr::GetInstance().get(), &TcpMgr::sig_reconnected, this,
+            [this]() {
+        _disconnect_notified = false;
+        ui->chat_page->setEnabled(true);
+    });
 }
 
 ChatDialog::~ChatDialog()

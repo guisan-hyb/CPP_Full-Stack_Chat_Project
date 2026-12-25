@@ -8,7 +8,7 @@
 #include "RedisMgr.h"
 
 CSession::CSession(net::io_context& ioc, CServer* server)
-	: _socket(ioc), _server(server), _b_stop(false), _user_id(0), _close_deadline(ioc), _close_after_write(false)
+	: _socket(ioc), _server(server), _b_stop(false), _user_id(0), _close_deadline(ioc), _close_after_write(false), _last_heartbeat(time(nullptr))
 {
 	boost::uuids::uuid a_uuid = boost::uuids::random_generator()();
 	_session_id = boost::uuids::to_string(a_uuid);
@@ -66,6 +66,7 @@ void CSession::Send(std::string& msg, short msg_id)
 }
 
 void CSession::Close() {
+	std::lock_guard<std::mutex> lk(_lifecycle_mtx);
 	_b_stop = true;
 	_socket.close();
 }
@@ -100,6 +101,56 @@ void CSession::NotifyOffline(int uid)
 	});
 
 	return;
+}
+
+bool CSession::IsHeartbeatExpired(std::time_t& now)
+{
+	auto diff_sec = std::difftime(now, _last_heartbeat);
+	if (diff_sec > HEART_THRESHOLD) {
+		std::cout << "Heartbeat expired, session id is: " << _session_id << std::endl;
+		return true;
+	}
+
+	return false;
+}
+
+void CSession::UpdateHeartbeat()
+{
+	time_t now = time(nullptr);
+	_last_heartbeat = now;
+}
+
+void CSession::DealExceptionSession()
+{
+	auto self = shared_from_this();
+	auto uid_str = std::to_string(_user_id);
+	auto identifier = RedisMgr::GetInst()->acquireLock(uid_str, LOCK_TIME_OUT, ACQUIRE_TIME_OUT);
+	if (identifier.empty()) return;
+
+	Defer redis_lock_guard([this, self, uid_str, identifier]() {
+		RedisMgr::GetInst()->releaseLock(uid_str, identifier);
+		});
+
+	std::string redis_session_id = "";
+	std::string uid_session_key = std::string(USER_SESSION_PREFIX) + std::string(uid_str);
+	bool success = RedisMgr::GetInst()->Get(uid_session_key, redis_session_id);
+	if (!success) return;
+
+	// 当前账户已经重新登陆，直接return
+	if (redis_session_id != _session_id) return;
+
+	RedisMgr::GetInst()->Del(std::string(USER_SESSION_PREFIX) + uid_str);
+	RedisMgr::GetInst()->Del(std::string(USERIPPREFIX) + uid_str);
+}
+
+std::mutex& CSession::GetLifeCycleMtx()
+{
+	return _lifecycle_mtx;
+}
+
+bool CSession::IsClosingUnderSameLock()
+{
+	return _b_stop.load();
 }
 
 void CSession::DoWrite()
@@ -142,24 +193,7 @@ void CSession::DoWrite()
 						Close();
 						_server->ClearSession(_session_id);
 
-						auto uid_str = std::to_string(_user_id);
-						auto identifier = RedisMgr::GetInst()->acquireLock(uid_str, LOCK_TIME_OUT, ACQUIRE_TIME_OUT);
-						if (identifier.empty()) return;
-
-						Defer redis_lock_guard([this, self, uid_str, identifier]() {
-							RedisMgr::GetInst()->releaseLock(uid_str, identifier);
-							});
-
-						std::string redis_session_id = "";
-						std::string uid_session_key = std::string(USER_SESSION_PREFIX) + std::string(uid_str);
-						bool success = RedisMgr::GetInst()->Get(uid_session_key, redis_session_id);
-						if (!success) return;
-
-						// 当前账户已经重新登陆，直接return
-						if (redis_session_id != _session_id) return;
-
-						RedisMgr::GetInst()->Del(std::string(USER_SESSION_PREFIX) + uid_str);
-						RedisMgr::GetInst()->Del(std::string(USERIPPREFIX) + uid_str);
+						DealExceptionSession();
 					}
 				}
 				catch (const std::exception& e)
@@ -198,6 +232,12 @@ void CSession::HandleReadHead(boost::system::error_code ec, std::size_t bytes_tr
 				return;
 			}
 
+			// 确认 ID_HEART_BEAT_REQ 后立即更新原子时间，再由业务线程生成响应
+			// 防止慢 MySQL、Redis 或 gRPC 请求超过 15 秒时，后面排队的心跳无法及时刷新，健康连接可能被误关闭
+			if (msg_id == ID_HEART_BEAT_REQ) {
+				UpdateHeartbeat();
+			}
+
 			short msg_len = 0;
 			memcpy(&msg_len, _recv_head_node->_data + HEAD_ID_LEN, HEAD_DATA_LEN);
 			msg_len = net::detail::socket_ops::network_to_host_short(msg_len);
@@ -219,24 +259,7 @@ void CSession::HandleReadHead(boost::system::error_code ec, std::size_t bytes_tr
 			Close();
 			_server->ClearSession(_session_id);
 
-			auto uid_str = std::to_string(_user_id);
-			auto identifier = RedisMgr::GetInst()->acquireLock(uid_str, LOCK_TIME_OUT, ACQUIRE_TIME_OUT);
-			if (identifier.empty()) return;
-
-			Defer redis_lock_guard([this, _self_shared, uid_str, identifier]() {
-				RedisMgr::GetInst()->releaseLock(uid_str, identifier);
-				});
-
-			std::string redis_session_id = "";
-			std::string uid_session_key = std::string(USER_SESSION_PREFIX) + std::string(uid_str);
-			bool success = RedisMgr::GetInst()->Get(uid_session_key, redis_session_id);
-			if (!success) return;
-
-			// 当前账户已经重新登陆，直接return
-			if (redis_session_id != _session_id) return;
-
-			RedisMgr::GetInst()->Del(std::string(USER_SESSION_PREFIX) + uid_str);
-			RedisMgr::GetInst()->Del(std::string(USERIPPREFIX) + uid_str);
+			DealExceptionSession();
 		}
 	}
 	catch (const std::exception& e)
@@ -276,24 +299,7 @@ void CSession::HandleReadMsg(boost::system::error_code ec, std::size_t bytes_tra
 			Close();
 			_server->ClearSession(_session_id);
 
-			auto uid_str = std::to_string(_user_id);
-			auto identifier = RedisMgr::GetInst()->acquireLock(uid_str, LOCK_TIME_OUT, ACQUIRE_TIME_OUT);
-			if (identifier.empty()) return;
-
-			Defer redis_lock_guard([this, _self_shared, uid_str, identifier]() {
-				RedisMgr::GetInst()->releaseLock(uid_str, identifier);
-				});
-
-			std::string redis_session_id = "";
-			std::string uid_session_key = std::string(USER_SESSION_PREFIX) + std::string(uid_str);
-			bool success = RedisMgr::GetInst()->Get(uid_session_key, redis_session_id);
-			if (!success) return;
-
-			// 当前账户已经重新登陆，直接return
-			if (redis_session_id != _session_id) return;
-
-			RedisMgr::GetInst()->Del(std::string(USER_SESSION_PREFIX) + uid_str);
-			RedisMgr::GetInst()->Del(std::string(USERIPPREFIX) + uid_str);
+			DealExceptionSession();
 		}
 	}
 	catch (const std::exception& e)

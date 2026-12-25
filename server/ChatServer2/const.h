@@ -87,5 +87,7 @@ enum MSG_IDS {
 #define LOCK_TIME_OUT 10
 //分布式锁的重试时间
 #define ACQUIRE_TIME_OUT 5
+// 心跳阈值 单位: s
+#define HEART_THRESHOLD 15
 
 

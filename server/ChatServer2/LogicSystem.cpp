@@ -88,12 +88,13 @@ void LogicSystem::DealMsg()
 			break;
 		}
 
-		auto& msg = _msg_que.front();
+		auto msg = std::move(_msg_que.front());
+		_msg_que.pop();
+		ulk.unlock();
 		std::cout << "recv_msg id is: " << msg->_recvnode->GetMsgId() << std::endl;
 		auto iter = _func_callbacks.find(msg->_recvnode->GetMsgId());
 		if (iter == _func_callbacks.end()) {
 			std::cout << "msg id [" << msg->_recvnode->GetMsgId() << "] handler not found" << std::endl;
-			_msg_que.pop();
 			continue;
 		}
 
@@ -110,7 +111,6 @@ void LogicSystem::DealMsg()
 				<< e.what() << std::endl;
 		}
 		
-		_msg_que.pop();
 	}
 }
 
@@ -121,6 +121,7 @@ void LogicSystem::RegisterCallBacks()
 	_func_callbacks[ID_ADD_FRIEND_REQ] = std::bind(&LogicSystem::HandleAddFriend, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3);
 	_func_callbacks[ID_AUTH_FRIEND_REQ] = std::bind(&LogicSystem::HandleAuthFriend, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3);
 	_func_callbacks[ID_TEXT_CHAT_MSG_REQ] = std::bind(&LogicSystem::HandleTextChatMsg, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3);
+	_func_callbacks[ID_HEART_BEAT_REQ] = std::bind(&LogicSystem::HandleHeartBeat, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3);
 }
 
 void LogicSystem::HandleChatLogin(std::shared_ptr<CSession> sess, const short& msg_id, const std::string& msg_data)
@@ -278,24 +279,33 @@ void LogicSystem::HandleChatLogin(std::shared_ptr<CSession> sess, const short& m
 
 		// 处理该新连接：
 		auto server_name = ConfigMgr::GetInst()["SelfServer"]["Name"];
-		RedisMgr::GetInst()->IncreaseCount(server_name);
-
-		// 为用户设置登录 ip server 的名字
 		std::string ip_key = std::string(USERIPPREFIX) + uid_str;
-		if (!RedisMgr::GetInst()->Set(ip_key, server_name)) {
-			RedisMgr::GetInst()->DecreaseCount(server_name);
-			root["error"] = ErrorCodes::RPC_Failed;
-			return;
+		std::string uid_session_key = std::string(USER_SESSION_PREFIX) + uid_str;
+
+		{
+			// 登录最终提交与 Close 互斥，避免新会话提交期间被心跳线程关闭
+			std::lock_guard<std::mutex> lifecycle(sess->GetLifeCycleMtx());
+
+			if (sess->IsClosingUnderSameLock()) {
+				root["error"] = ErrorCodes::Uid_Invalid;
+				return;
+			}
+
+			if (!RedisMgr::GetInst()->Set(ip_key, server_name)) {
+				root["error"] = ErrorCodes::RPC_Failed;
+				return;
+			}
+
+			if (!RedisMgr::GetInst()->Set(uid_session_key, sess->GetSessionId())) {
+				root["error"] = ErrorCodes::RPC_Failed;
+				RedisMgr::GetInst()->Del(ip_key);
+				return;
+			}
+
+			RedisMgr::GetInst()->IncreaseCount(server_name);
+			sess->SetUserId(uid);
+			UserMgr::GetInst()->SetUserSession(uid, sess);
 		}
-
-		std::string uid_session_key = std::string(USER_SESSION_PREFIX) + std::string(uid_str);
-		RedisMgr::GetInst()->Set(uid_session_key, sess->GetSessionId());
-
-		// session绑定用户id
-		sess->SetUserId(uid);
-
-		// uid 和 session 绑定管理, 方便以后踢人操作
-		UserMgr::GetInst()->SetUserSession(uid, sess);
 
 		root["error"] = ErrorCodes::Success;
 		return;
@@ -677,6 +687,30 @@ void LogicSystem::HandleTextChatMsg(std::shared_ptr<CSession> sess, const short&
 		// 发送通知
 		auto rsp = ChatGrpcClient::GetInst()->NotifyTextChatMsg(to_ip_value, text_msg_req);
 		root["error"] = rsp.error();
+}
+
+void LogicSystem::HandleHeartBeat(std::shared_ptr<CSession> sess, const short& msg_id, const std::string& msg_data)
+{
+	json reader;
+	json rtvalue;
+
+	Defer defer([sess, &rtvalue]() {
+		std::string json_str = rtvalue.dump();
+		sess->Send(json_str, ID_HEARTBEAT_RSP);
+	});
+
+	try {
+		reader = json::parse(msg_data);
+	}
+	catch (const json::exception& e) {
+		std::cerr << "Heart Beat parse error: " << e.what() << std::endl;
+		rtvalue["error"] = ErrorCodes::Error_Json;
+		return;
+	}
+
+	int uid = reader.value("from_uid", 0);
+	rtvalue["from_uid"] = uid;
+	rtvalue["error"] = ErrorCodes::Success;
 }
 
 void LogicSystem::CacheUserProfile(const std::shared_ptr<UserInfo>& user_info) {

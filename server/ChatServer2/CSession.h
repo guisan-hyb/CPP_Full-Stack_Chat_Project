@@ -25,6 +25,11 @@ public:
 	void Close();
 
 	void NotifyOffline(int uid);
+	bool IsHeartbeatExpired(std::time_t& now);
+	void UpdateHeartbeat();
+	void DealExceptionSession();
+	std::mutex& GetLifeCycleMtx();
+	bool IsClosingUnderSameLock();
 
 private:
 	void DoWrite();
@@ -36,7 +41,11 @@ private:
 	net::ip::tcp::socket _socket;
 	CServer* _server;
 	std::string _session_id;
-	int _user_id;
+	std::atomic<int> _user_id;
+
+	// 最近一次有效心跳时间，以及登录提交与关闭决策共用的生命周期锁
+	std::atomic<time_t> _last_heartbeat;
+	std::mutex _lifecycle_mtx;
 
 	std::shared_ptr<RecvNode> _recv_head_node;
 	std::shared_ptr<RecvNode> _recv_msg_node;

@@ -4,6 +4,7 @@
 #include <QFile>
 #include <QDebug>
 #include "global.h"
+#include "tcpmgr.h"
 
 int main(int argc, char *argv[])
 {
@@ -30,6 +31,10 @@ int main(int argc, char *argv[])
     QString gate_port = settings.value("GateServer/port").toString();
     gate_url_prefix = "http://"+gate_host+":"+gate_port;
     qDebug()<<gate_url_prefix<<Qt::endl;
+
+    QObject::connect(&a, &QCoreApplication::aboutToQuit, []() {
+        TcpMgr::GetInstance()->Shutdown();
+    });
 
     MainWindow w;
     w.show();
