@@ -1,4 +1,5 @@
 #include "usermgr.h"
+#include "avatarstore.h"
 #include <QJsonArray>
 #include "tcpmgr.h"
 
@@ -9,6 +10,11 @@ UserMgr::~UserMgr()
 
 void UserMgr::SetUserInfo(std::shared_ptr<UserInfo> user_info) {
     _user_info = user_info;
+    AvatarStore avatarStore;
+    if (_user_info && _user_info->_uid > 0
+        && avatarStore.hasValidCustomAvatar(_user_info->_uid)) {
+        _user_info->_icon = avatarStore.avatarPathForUser(_user_info->_uid);
+    }
 }
 
 void UserMgr::SetToken(QString token)
@@ -32,7 +38,17 @@ QString UserMgr::GetName()
 
 QString UserMgr::GetIcon()
 {
+    if (!_user_info) {
+        return QString();
+    }
     return _user_info->_icon;
+}
+
+void UserMgr::SetSelfIcon(const QString &icon)
+{
+    if (_user_info) {
+        _user_info->_icon = icon;
+    }
 }
 
 void UserMgr::AppendApplyList(QJsonArray array)

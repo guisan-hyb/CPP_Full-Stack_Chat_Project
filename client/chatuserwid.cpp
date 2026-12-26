@@ -1,5 +1,6 @@
 #include "chatuserwid.h"
 #include "ui_chatuserwid.h"
+#include "avatarimageutils.h"
 
 ChatUserWid::ChatUserWid(QWidget *parent)
     : ListItemBase(parent)
@@ -26,9 +27,9 @@ void ChatUserWid::SetInfo(std::shared_ptr<UserInfo> user_info)
     // 加载图片
     QPixmap pixmap(_user_info->_icon);
 
-    // 设置图片自动缩放
-    ui->icon_lb->setPixmap(pixmap.scaled(ui->icon_lb->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    ui->icon_lb->setScaledContents(true);
+    ui->icon_lb->setScaledContents(false);
+    ui->icon_lb->setPixmap(AvatarImageUtils::roundedPixmap(
+        pixmap, ui->icon_lb->size(), 10.0, ui->icon_lb->devicePixelRatioF()));
 
     ui->user_name_lb->setText(_user_info->_name);
     ui->user_chat_lb->setText(_user_info->_last_msg);
@@ -45,9 +46,9 @@ void ChatUserWid::SetInfo(std::shared_ptr<FriendInfo> friend_info)
     // 加载图片
     QPixmap pixmap(_user_info->_icon);
 
-    // 设置图片自动缩放
-    ui->icon_lb->setPixmap(pixmap.scaled(ui->icon_lb->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    ui->icon_lb->setScaledContents(true);
+    ui->icon_lb->setScaledContents(false);
+    ui->icon_lb->setPixmap(AvatarImageUtils::roundedPixmap(
+        pixmap, ui->icon_lb->size(), 10.0, ui->icon_lb->devicePixelRatioF()));
 
     ui->user_name_lb->setText(_user_info->_name);
     ui->user_chat_lb->setText(_user_info->_last_msg);

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>317</width>
-    <height>173</height>
+    <width>380</width>
+    <height>210</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -77,18 +77,18 @@
    <item>
     <widget class="QWidget" name="widget" native="true">
      <layout class="QHBoxLayout" name="horizontalLayout">
-      <item>
+      <item alignment="Qt::AlignmentFlag::AlignHCenter">
        <widget class="ClickedBtn" name="fail_sure_btn">
         <property name="minimumSize">
          <size>
-          <width>100</width>
-          <height>30</height>
+          <width>120</width>
+          <height>38</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
-          <width>100</width>
-          <height>30</height>
+          <width>120</width>
+          <height>38</height>
          </size>
         </property>
         <property name="text">

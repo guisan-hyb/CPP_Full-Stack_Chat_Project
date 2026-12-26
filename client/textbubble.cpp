@@ -19,8 +19,8 @@ TextBubble::TextBubble(ChatRole role, const QString &text, QWidget *parent)
     m_pTextEdit->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_pTextEdit->installEventFilter(this);
 
-    QFont font("Microsoft YaHei");
-    font.setPointSize(12);
+    QFont font("Microsoft YaHei UI");
+    font.setPixelSize(15);
     m_pTextEdit->setFont(font);
 
     setPlainText(text);
@@ -93,6 +93,7 @@ void TextBubble::adjustTextHeight()
 
 void TextBubble::initStyleSheet()
 {
-    m_pTextEdit->setStyleSheet("QTextEdit{background:transparent;border:none}");
+    m_pTextEdit->setStyleSheet(
+        "QTextEdit{color:#223029;background:transparent;border:none;padding:0px;}");
 }
 

@@ -3,6 +3,7 @@
 
 #include <QDialog>
 #include "global.h"
+#include "avatarstore.h"
 #include "statewidget.h"
 #include "userdata.h"
 #include <QListWidgetItem>
@@ -34,6 +35,8 @@ private:
     void loadMoreConUser();
     void UpdateApplyRedPoint();
     void UpdateChatMsg(std::vector<std::shared_ptr<TextChatData>> msgdata);
+    void refreshSelfAvatar();
+    void editAvatar();
 
 private:
     Ui::ChatDialog *ui;
@@ -45,6 +48,7 @@ private:
     QMap<int, QListWidgetItem*> _chat_items_added;
     int _cur_chat_uid;
     QWidget* _last_widget;
+    AvatarStore _avatar_store;
 
 private slots:
     void slot_loading_chat_user();

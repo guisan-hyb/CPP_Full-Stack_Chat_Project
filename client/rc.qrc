@@ -59,5 +59,35 @@
         <file>res/head_2.jpg</file>
         <file>res/head_3.jpg</file>
         <file>res/head_4.jpg</file>
+        <file>res/ui/action_message.svg</file>
+        <file>res/ui/action_message_hover.svg</file>
+        <file>res/ui/action_message_press.svg</file>
+        <file>res/ui/action_voice.svg</file>
+        <file>res/ui/action_voice_hover.svg</file>
+        <file>res/ui/action_voice_press.svg</file>
+        <file>res/ui/action_video.svg</file>
+        <file>res/ui/action_video_hover.svg</file>
+        <file>res/ui/action_video_press.svg</file>
+        <file>res/ui/add_friend_normal.svg</file>
+        <file>res/ui/add_friend_hover.svg</file>
+        <file>res/ui/add_friend_press.svg</file>
+        <file>res/ui/arrow_down.svg</file>
+        <file>res/ui/clear.svg</file>
+        <file>res/ui/close_tag.svg</file>
+        <file>res/ui/eye_off.svg</file>
+        <file>res/ui/eye_on.svg</file>
+        <file>res/ui/folder.svg</file>
+        <file>res/ui/folder_hover.svg</file>
+        <file>res/ui/folder_press.svg</file>
+        <file>res/ui/nav_chat.svg</file>
+        <file>res/ui/nav_chat_hover.svg</file>
+        <file>res/ui/nav_chat_active.svg</file>
+        <file>res/ui/nav_contacts.svg</file>
+        <file>res/ui/nav_contacts_hover.svg</file>
+        <file>res/ui/nav_contacts_active.svg</file>
+        <file>res/ui/search.svg</file>
+        <file>res/ui/smile.svg</file>
+        <file>res/ui/smile_hover.svg</file>
+        <file>res/ui/smile_press.svg</file>
     </qresource>
 </RCC>

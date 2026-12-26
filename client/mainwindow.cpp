@@ -13,6 +13,7 @@ MainWindow::MainWindow(QWidget *parent)
     _login_dialog = new LoginDialog(this);
     _login_dialog->setWindowFlags(Qt::CustomizeWindowHint|Qt::FramelessWindowHint);
     setCentralWidget(_login_dialog);
+    setFixedSize(_login_dialog->size());
     //_login_dialog->show();
 
     //创建和注册消息链接
@@ -56,6 +57,7 @@ void MainWindow::SlotSwitchReg()
     connect(_reg_dialog,&RegisterDialog::sigSwitchLogin,this,&MainWindow::SlotSwitchLogin);
 
     setCentralWidget(_reg_dialog);
+    setFixedSize(_reg_dialog->size());
     _login_dialog->hide();
     _reg_dialog->show();
 }
@@ -65,6 +67,7 @@ void MainWindow::SlotSwitchLogin()
     _login_dialog = new LoginDialog(this);
     _login_dialog->setWindowFlags(Qt::CustomizeWindowHint|Qt::FramelessWindowHint);
     setCentralWidget(_login_dialog);
+    setFixedSize(_login_dialog->size());
 
     _reg_dialog->hide();
     _login_dialog->show();
@@ -80,6 +83,7 @@ void MainWindow::SlotSwitchReset()
     _reset_dialog = new ResetDialog(this);
     _reset_dialog->setWindowFlags(Qt::CustomizeWindowHint|Qt::FramelessWindowHint);
     setCentralWidget(_reset_dialog);
+    setFixedSize(_reset_dialog->size());
 
     _login_dialog->hide();
     _reset_dialog->show();
@@ -93,6 +97,7 @@ void MainWindow::SlotSwitchLoginFromReset()
     _login_dialog = new LoginDialog(this);
     _login_dialog->setWindowFlags(Qt::CustomizeWindowHint|Qt::FramelessWindowHint);
     setCentralWidget(_login_dialog);
+    setFixedSize(_login_dialog->size());
 
     _reset_dialog->hide();
     _login_dialog->show();
@@ -113,8 +118,9 @@ void MainWindow::SlotSwitchChat()
     _login_dialog->hide();
     _chat_dialog->show();
 
-    this->setMinimumSize(QSize(1050,900));
+    this->setMinimumSize(QSize(980,620));
     this->setMaximumSize(QWIDGETSIZE_MAX,QWIDGETSIZE_MAX);
+    this->resize(1160,680);
 }
 
 void MainWindow::SlotKickedOffline()

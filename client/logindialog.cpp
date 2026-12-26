@@ -4,6 +4,7 @@
 #include <QPainterPath>
 #include "httpmgr.h"
 #include "tcpmgr.h"
+#include "avatarimageutils.h"
 
 LoginDialog::LoginDialog(QWidget *parent)
     : QDialog(parent)
@@ -77,30 +78,12 @@ void LoginDialog::initHttpHandlers()
 
 void LoginDialog::initHead()
 {
-    // 加载图片
-    QPixmap originalPixmap(":/res/jianchi.jpg");
-    // 设置图片自动缩放
-    qDebug()<<originalPixmap.size()<<ui->head_label->size()<<Qt::endl;
-    originalPixmap = originalPixmap.scaled(ui->head_label->size(),Qt::KeepAspectRatio,Qt::SmoothTransformation);
-
-    // 创建一个和原始图片相同大小的QPixmap, 用于绘制圆角图片
-    QPixmap roundedPixmap(originalPixmap.size());
-    roundedPixmap.fill(Qt::transparent);// 用透明填充
-
-    QPainter painter(&roundedPixmap);
-    painter.setRenderHint(QPainter::Antialiasing);// 设置抗锯齿，使圆角更平滑
-    painter.setRenderHint(QPainter::SmoothPixmapTransform);
-
-    // 使用QPainterPath设置圆角
-    QPainterPath path;
-    path.addRoundedRect(0,0,originalPixmap.width(),originalPixmap.height(),10,10);
-    painter.setClipPath(path);
-
-    // 将原始图片绘制到roundedPixmap上
-    painter.drawPixmap(0,0,originalPixmap);
-
-    // 设置绘制好的圆角图片到QLabel上
-    ui->head_label->setPixmap(roundedPixmap);
+    const QPixmap originalPixmap(QStringLiteral(":/res/jianchi.jpg"));
+    ui->head_label->setScaledContents(false);
+    ui->head_label->setPixmap(AvatarImageUtils::circularPixmap(
+        originalPixmap.toImage(),
+        ui->head_label->size(),
+        ui->head_label->devicePixelRatioF()));
 }
 
 bool LoginDialog::checkUserValid()

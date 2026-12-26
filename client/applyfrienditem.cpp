@@ -1,5 +1,6 @@
 #include "applyfrienditem.h"
 #include "ui_applyfrienditem.h"
+#include "avatarimageutils.h"
 
 ApplyFriendItem::ApplyFriendItem(QWidget *parent) :
     ListItemBase(parent), _added(false),
@@ -25,9 +26,9 @@ void ApplyFriendItem::SetInfo(std::shared_ptr<ApplyInfo> apply_info)
     // 加载图片
     QPixmap pixmap(_apply_info->_icon);
 
-    // 设置图片自动缩放
-    ui->icon_lb->setPixmap(pixmap.scaled(ui->icon_lb->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    ui->icon_lb->setScaledContents(true);
+    ui->icon_lb->setScaledContents(false);
+    ui->icon_lb->setPixmap(AvatarImageUtils::roundedPixmap(
+        pixmap, ui->icon_lb->size(), 10.0, ui->icon_lb->devicePixelRatioF()));
 
     ui->user_chat_lb->setText(_apply_info->_desc);
     ui->user_name_lb->setText(_apply_info->_name);

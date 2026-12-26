@@ -52,13 +52,13 @@
         <property name="minimumSize">
          <size>
           <width>0</width>
-          <height>60</height>
+          <height>68</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
           <width>16777215</width>
-          <height>60</height>
+          <height>68</height>
          </size>
         </property>
         <layout class="QVBoxLayout" name="verticalLayout_5">
@@ -86,13 +86,13 @@
         <property name="minimumSize">
          <size>
           <width>0</width>
-          <height>40</height>
+          <height>44</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
           <width>16777215</width>
-          <height>40</height>
+          <height>44</height>
          </size>
         </property>
         <layout class="QHBoxLayout" name="horizontalLayout_4">
@@ -131,14 +131,14 @@
           <widget class="ClickedLabel" name="emo_label">
            <property name="minimumSize">
             <size>
-             <width>25</width>
-             <height>25</height>
+             <width>28</width>
+             <height>28</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>25</width>
-             <height>25</height>
+             <width>28</width>
+             <height>28</height>
             </size>
            </property>
            <property name="text">
@@ -166,14 +166,14 @@
           <widget class="ClickedLabel" name="file_label">
            <property name="minimumSize">
             <size>
-             <width>25</width>
-             <height>25</height>
+             <width>28</width>
+             <height>28</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>25</width>
-             <height>25</height>
+             <width>28</width>
+             <height>28</height>
             </size>
            </property>
            <property name="text">
@@ -202,13 +202,13 @@
         <property name="minimumSize">
          <size>
           <width>0</width>
-          <height>150</height>
+          <height>86</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
           <width>16777215</width>
-          <height>150</height>
+          <height>86</height>
          </size>
         </property>
        </widget>
@@ -218,13 +218,13 @@
         <property name="minimumSize">
          <size>
           <width>0</width>
-          <height>40</height>
+          <height>52</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
           <width>16777215</width>
-          <height>40</height>
+          <height>52</height>
          </size>
         </property>
         <layout class="QHBoxLayout" name="horizontalLayout_5">
@@ -267,14 +267,14 @@
           <widget class="ClickedBtn" name="send_btn">
            <property name="minimumSize">
             <size>
-             <width>100</width>
-             <height>30</height>
+             <width>104</width>
+             <height>36</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>100</width>
-             <height>30</height>
+             <width>104</width>
+             <height>36</height>
             </size>
            </property>
            <property name="text">

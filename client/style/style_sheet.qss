@@ -1,853 +1,806 @@
-QDialog#LoginDialog, #RegisterDialog {
-    background-color:rgb(255,255,255)
-}
+/* ==========================================================================
+   Chat Client — modern WeChat-inspired visual system
+   Brand: #07C160   Canvas: #F3F6F4   Surface: #FFFFFF
+   This stylesheet changes presentation only.
+   ========================================================================== */
 
-#user_label, #pass_label {
-    color:black;
-}
-
-#err_tip[state='normal']{
-    color:green;
-}
-
-#err_tip[state='err']{
-    color:red;
-}
-
-#pass_visible[state='invisible']{
-   border-image: url(:/res/unvisible.png);
-}
-
-#pass_visible[state='invisible_hover']{
-   border-image: url(:/res/unvisible_hover.png);
-}
-
-#pass_visible[state='visible']{
-   border-image: url(:/res/visible.png);
-}
-
-#pass_visible[state='visible_hover']{
-   border-image: url(:/res/visible_hover.png);
-}
-
-
-#ack_visible[state='invisible']{
-   border-image: url(:/res/unvisible.png);
-}
-
-#ack_visible[state='invisible_hover']{
-   border-image: url(:/res/unvisible_hover.png);
-}
-
-#ack_visible[state='visible']{
-   border-image: url(:/res/visible.png);
-}
-
-#ack_visible[state='visible_hover']{
-   border-image: url(:/res/visible_hover.png);
-}
-
-#forget_label[state = 'normal'], #forget_label[state = 'selected'] {
-   color: black;
-}
-
-#forget_label[state = 'hover'], #forget_label[state = 'selected_hover'] {
-   color: rgb(42,112,241)
-}
-
-#side_bar_widget{
-  background-color:rgb(46,46,46);
-}
-
-
-#add_btn[state='normal']{
-    border-image: url(:/res/add_friend_normal.png);
-}
-
-#add_btn[state='hover']{
-    border-image: url(:/res/add_friend_hover.png);
-
-}
-
-#add_btn[state='press']{
-    border-image: url(:/res/add_friend_hover.png);
-}
-
-
-#search_widget{
-     background-color:rgb(247,247,247);
-}
-
-#search_edit {
-    border: 2px solid #f1f1f1;
-}
-
-#chat_user_widget{
-    background-color:rgb(0,0,0);
-}
-
-#chat_user_list {
-    background-color: rgb(247,247,248);
-    border: none;
-}
-
-
-#chat_user_list::item:selected {
-    background-color: #d3d7d4;
-    border: none;
-    outline: none;
-}
-
-#chat_user_list::item:hover {
-    background-color: rgb(206,207,208);
-    border: none;
-    outline: none;
-}
-
-#chat_user_list::focus {
-    border: none;
-    outline: none;
-}
-
-ChatUserWid {
-    background-color:rgb(247,247,247);
-    border: none;
-}
-
-#user_chat_lb{
-    color:rgb(153,153,153);
-    font-size: 12px;
-    font-family: "Microsoft YaHei";
-}
-
-#user_name_lb{
-    color:rgb(0,0,0);
+QWidget {
+    color: #1F2A24;
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI";
     font-size: 14px;
-    font-weight: normal;
-    font-family: "Microsoft YaHei";
 }
 
-#time_wid #time_lb{
-   color:rgb(140,140,140);
-   font-size: 12px;
-   font-family: "Microsoft YaHei";
+QDialog {
+    background-color: #F3F6F4;
+}
+
+QToolTip {
+    color: #FFFFFF;
+    background-color: #24352D;
+    border: 1px solid #344A40;
+    border-radius: 6px;
+    padding: 6px 9px;
 }
 
 QScrollBar:vertical {
-    background: transparent; /* 将轨道背景设置为透明 */
-    width: 8px; /* 滚动条宽度，根据需要调整 */
-    margin: 0px; /* 移除滚动条与滑块之间的间距 */
+    background: transparent;
+    width: 8px;
+    margin: 2px 1px;
 }
 
 QScrollBar::handle:vertical {
-    background: rgb(173,170,169); /* 滑块颜色 */
-    min-height: 10px; /* 滑块最小高度，根据需要调整 */
-    border-radius: 4px; /* 滑块边缘圆角，调整以形成椭圆形状 */
+    background: #C8D1CC;
+    min-height: 32px;
+    border-radius: 3px;
 }
 
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
-    height: 0px; /* 移除上下按钮 */
-    border: none; /* 移除边框 */
-    background: transparent; /* 背景透明 */
+QScrollBar::handle:vertical:hover {
+    background: #9EAAA3;
 }
 
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
 QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
-    background: none; /* 页面滚动部分背景透明 */
+    height: 0px;
+    background: transparent;
 }
 
-
-
-LoadingDialog{
-    background: transparent; /* 对话框本体透明，只显示中间的加载动画 */
-}
-
-#loading_lb{
-    background: rgba(255, 255, 255, 0.85); /* 动画底下的小圆角底板 */
-    border-radius: 8px;
-}
-
-#title_label{
-    font-family: "Microsoft YaHei";
-    font-size: 18px;
-    font-weight: normal;
-}
-
-#chat_edit{
-    background: #ffffff;
-    border: none; /* 隐藏边框 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    font-size: 18px; /* 设置字体大小 */
-    padding: 5px; /* 设置内边距 */
-}
-
-#send_widget{
-    background: #ffffff;
-    border: none; /* 隐藏边框 */
-}
-
-#add_btn[state='normal']{
-    border-image: url(:/res/add_friend_normal.png);
-}
-
-#add_btn[state='hover']{
-    border-image: url(:/res/add_friend_hover.png);
-
-}
-
-#add_btn[state='press']{
-    border-image: url(:/res/add_friend_hover.png);
-}
-
-#receive_btn[state='normal']{
-   background: #f0f0f0;
-   color: #2cb46e;
-   font-size: 16px; /* 设置字体大小 */
-   font-family: "Microsoft YaHei"; /* 设置字体 */
-   border-radius: 20px; /* 设置圆角 */
-}
-
-#receive_btn[state='hover']{
-   background: #d2d2d2;
-   color: #2cb46e;
-   font-size: 16px; /* 设置字体大小 */
-   font-family: "Microsoft YaHei"; /* 设置字体 */
-   border-radius: 20px; /* 设置圆角 */
-}
-
-#receive_btn[state='press']{
-   background: #c6c6c6;
-   color: #2cb46e;
-   font-size: 16px; /* 设置字体大小 */
-   font-family: "Microsoft YaHei"; /* 设置字体 */
-   border-radius: 20px; /* 设置圆角 */
-}
-
-#send_btn[state='normal']{
-    background: #f0f0f0;
-    color: #2cb46e;
-    font-size: 16px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
-}
-
-#send_btn[state='hover']{
-   background: #d2d2d2;
-   color: #2cb46e;
-   font-size: 16px; /* 设置字体大小 */
-   font-family: "Microsoft YaHei"; /* 设置字体 */
-   border-radius: 20px; /* 设置圆角 */
-}
-
-#send_btn[state='press']{
-   background: #c6c6c6;
-   color: #2cb46e;
-   font-size: 16px; /* 设置字体大小 */
-   font-family: "Microsoft YaHei"; /* 设置字体 */
-   border-radius: 20px; /* 设置圆角 */
-}
-
-#tool_widget{
-    background: #ffffff;
-    border-bottom: 0.5px solid #ececec; /* 设置下边框颜色和宽度 */
-}
-
-#emo_label[state='normal']{
-    border-image: url(:/res/smile.png);
-}
-
-#emo_label[state='hover']{
-    border-image: url(:/res/smile_hover.png);
-}
-
-#emo_label[state='press']{
-    border-image: url(:/res/smile_press.png);
-}
-
-#file_label[state='normal']{
-    border-image: url(:/res/filedir.png);
-}
-
-#file_label[state='hover']{
-    border-image: url(:/res/filedir_hover.png);
-}
-
-#file_label[state='press']{
-    border-image: url(:/res/filedir_press.png);
-}
-
-
-
-#chat_data_list{
-    background: #f0f0f0;
-}
-
-#chat_bg{
-    background: #f0f0f0;
-}
-
-#chat_area{
-    border: none;
-}
-
-
-
-
-#chat_user_name {
-    color:rgb(153,153,153);
-    font-size: 14px;
-    font-family: "Microsoft YaHei";
-}
-
-#side_chat_lb[state='normal']{
-    border-image: url(:/res/chat_icon.png);
-}
-
-#side_chat_lb[state='hover']{
-    border-image: url(:/res/chat_icon_hover.png);
-}
-
-#side_chat_lb[state='pressed']{
-    border-image: url(:/res/chat_icon_press.png);
-}
-
-#side_chat_lb[state='selected_normal']{
-    border-image: url(:/res/chat_icon_press.png);
-}
-
-#side_chat_lb[state='selected_hover']{
-    border-image: url(:/res/chat_icon_press.png);
-}
-
-#side_chat_lb[state='selected_pressed']{
-    border-image: url(:/res/chat_icon_press.png);
-}
-
-#side_contact_lb[state='normal']{
-    border-image: url(:/res/contact_list.png);
-}
-
-#side_contact_lb[state='hover']{
-    border-image: url(:/res/contact_list_hover.png);
-}
-
-#side_contact_lb[state='pressed']{
-    border-image: url(:/res/contact_list_press.png);
-}
-
-#side_contact_lb[state='selected_normal']{
-    border-image: url(:/res/contact_list_press.png);
-}
-
-#side_contact_lb[state='selected_hover']{
-    border-image: url(:/res/contact_list_press.png);
-}
-
-#side_contact_lb[state='selected_pressed']{
-    border-image: url(:/res/contact_list_press.png);
-}
-
-
-
-
-
-#search_edit {
-    border: 2px solid #f1f1f1;
-}
-
-/* 搜索框列表*/
-#search_list {
-    background-color: rgb(247,247,248);
-    border: none;
-}
-
-#search_list::item:selected {
-    background-color: #d3d7d4;
-    border: none;
-    outline: none;
-}
-
-#search_list::item:hover {
-    background-color: rgb(206,207,208);
-    border: none;
-    outline: none;
-}
-
-#search_list::focus {
-    border: none;
-    outline: none;
-}
-
-#invalid_item {
-    background-color: #eaeaea;
-    border: none;
-}
-
-#add_tip {
-    border-image: url(:/res/addtip.png);
-}
-
-#right_tip{
- border-image: url(:/res/right_tip.png);
-}
-
-#message_tip{
-  text-align: center;
-  font-family: "Microsoft YaHei";
-  font-size: 12pt;
-}
-
-
-
-#FindSuccessDlg{
-   background-color: #ffffff;
-}
-
-#FindFailDlg{
-   background-color: #ffffff;
-}
-
-#fail_tip, #fail_tip2{
-    font-size: 14px;
-    font-family: "Microsoft YaHei";
-}
-
-#fail_sure_btn[state='normal']{
-    background: #07c160;
-    color: #ffffff;
-    font-size: 14px;
-    font-family: "Microsoft YaHei";
-    border-radius: 15px;
-}
-
-#fail_sure_btn[state='hover']{
-    background: #3bbb4b;
-    color: #ffffff;
-    font-size: 14px;
-    font-family: "Microsoft YaHei";
-    border-radius: 15px;
-}
-
-#fail_sure_btn[state='press']{
-    background: #06ad56;
-    color: #ffffff;
-    font-size: 14px;
-    font-family: "Microsoft YaHei";
-    border-radius: 15px;
-}
-
-#name_lb{
-    font-size: 14px;
-    font-family: "Microsoft YaHei";
-}
-
-#add_friend_btn[state='normal']{
-    background: #07c160;
-    color: #ffffff;
-    font-size: 14px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
+QScrollBar:horizontal {
+    background: transparent;
+    height: 8px;
+    margin: 1px 2px;
 }
 
-#add_friend_btn[state='hover']{
-    background: #3bbb4b;
-    color: #ffffff;
-    font-size: 14px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
+QScrollBar::handle:horizontal {
+    background: #C8D1CC;
+    min-width: 32px;
+    border-radius: 3px;
 }
 
-#add_friend_btn[state='press']{
-   background: #07c160;
-   color: #ffffff;
-   font-size: 14px; /* 设置字体大小 */
-   font-family: "Microsoft YaHei"; /* 设置字体 */
-   border-radius: 20px; /* 设置圆角 */
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal,
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    width: 0px;
+    background: transparent;
 }
 
+/* --------------------------------------------------------------------------
+   Authentication: login / register / password reset
+   -------------------------------------------------------------------------- */
 
-#ApplyFriend{
-    border: 2px solid #f1f1f1;
-    font-size: 14px;
-    background: #f7f7f8;
+QDialog#LoginDialog, QDialog#RegisterDialog, QDialog#ResetDialog {
+    background-color: #EEF4F1;
 }
 
-#scrollArea{
-    background: #f7f7f8;
-    border: none;
+QFrame#authCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E1E9E5;
+    border-radius: 20px;
 }
 
-#scrollcontent{
-     background: #f7f7f8;
+QFrame#authCard QLabel {
+    color: #5F6F67;
+    font-size: 13px;
 }
 
-#scrollcontent #apply_lb{
-    font-family: "Microsoft YaHei";
-    font-size: 16px;
-    font-weight: normal;
+#LoginDialog #head_label {
+    background-color: #E7F5EE;
+    border: 4px solid #F1F9F5;
+    border-radius: 46px;
 }
 
-#apply_wid QLabel{
-    color:rgb(140,140,140);
-    font-size: 14px;
-    font-family: "Microsoft YaHei";
-    height: 25px;
+QLabel#authTitle {
+    color: #17251F;
+    font-size: 26px;
+    font-weight: 600;
 }
 
-#apply_wid #name_ed, #apply_wid #back_ed{
-    border: 1px solid #f7f7f8;
-    font-size: 14px;
-    font-family: "Microsoft YaHei";
+QLabel#authSubtitle {
+    color: #829088;
+    font-size: 13px;
+    padding-top: 5px;
 }
 
-#apply_wid #lb_ed {
-       border: none;
-       font-size: 14px;
-       font-family: "Microsoft YaHei";
+QFrame#authCard QLabel#authMark {
+    color: #FFFFFF;
+    background-color: #07C160;
+    border-radius: 29px;
+    font-size: 25px;
+    font-weight: 700;
 }
 
-#widget #more_lb{
-    border-image: url(:/res/arowdown.png);
+QDialog#RegisterDialog QLabel#successMark {
+    color: #FFFFFF;
+    background-color: #07C160;
+    border-radius: 38px;
+    font-size: 38px;
+    font-weight: 600;
 }
 
-#apply_wid #tipslb[state='normal'] {
-    padding: 2px;
-    background: #e1e1e1;
-    color: #1e1e1e;
+QFrame#authCard QLineEdit {
+    color: #1F2A24;
+    background-color: #F6F8F7;
+    border: 1px solid #E2E8E5;
     border-radius: 10px;
-}
-
-#apply_wid #tipslb[state='hover'] {
-    padding: 2px;
-    background: #e1e1e1;
-    color: #1e1e1e;
-    border-radius: 10px;
-}
-
-#apply_wid #tipslb[state='pressed'] {
-    padding: 2px;
-    background: #e1e1e1;
-    color: #48bf56;
-    border-radius: 10px;
-}
-
-#apply_wid #tipslb[state='selected_normal'] {
-    padding: 2px;
-    background: #e1e1e1;
-    color: #48bf56;
-    border-radius: 10px;
-}
-
-#apply_wid #tipslb[state='selected_hover'] {
-    padding: 2px;
-    background: #e1e1e1;
-    color: #48bf56;
-    border-radius: 10px;
-}
-
-#apply_wid #tipslb[state='selected_pressed'] {
-    padding: 2px;
-    background: #e1e1e1;
-    color: #1e1e1e;
-    border-radius: 10px;
-}
-
-#input_tip_wid {
-    background: #d3eaf8;
-}
-
-#apply_wid #FriendLabel {
-    background: #daf6e7;
-    color: #48bf56;
-    border-radius: 10px;
-}
-
-#apply_wid #tip_lb {
-    padding-left: 2px;
-    color:rgb(153,153,153);
+    padding: 0px 13px;
     font-size: 14px;
-    font-family: "Microsoft YaHei";
+    selection-background-color: #BCEBD2;
+    selection-color: #17251F;
 }
 
-#gridWidget {
-   background: #fdfdfd;
+QFrame#authCard QLineEdit:hover {
+    border-color: #C9D7D0;
+    background-color: #FFFFFF;
 }
 
-#close_lb[state='normal'] {
-    border-image: url(:/res/tipclose.png);
+QFrame#authCard QLineEdit:focus {
+    border: 1px solid #58C894;
+    background-color: #FFFFFF;
+    padding: 0px 12px;
 }
 
-#close_lb[state='hover'] {
-    border-image: url(:/res/tipclose.png);
+QFrame#authCard QLineEdit:disabled {
+    color: #9AA7A0;
+    background-color: #EEF2F0;
 }
 
-#close_lb[state='pressed'] {
-    border-image: url(:/res/tipclose.png);
+QFrame#authCard QPushButton {
+    border-radius: 10px;
+    padding: 0px 18px;
+    font-size: 14px;
+    font-weight: 500;
 }
 
-#close_lb[state='select_normal'] {
-    border-image: url(:/res/tipclose.png);
+QPushButton#login_btn, QPushButton#confirm_btn, QPushButton#sure_btn,
+QDialog#RegisterDialog #page_2 QPushButton#return_btn {
+    color: #FFFFFF;
+    background-color: #07C160;
+    border: 1px solid #07C160;
+    font-weight: 600;
 }
 
-#close_lb[state='select_hover'] {
-    border-image: url(:/res/tipclose.png);
+QPushButton#login_btn:hover, QPushButton#confirm_btn:hover, QPushButton#sure_btn:hover,
+QDialog#RegisterDialog #page_2 QPushButton#return_btn:hover {
+    background-color: #06AD56;
+    border-color: #06AD56;
 }
 
-#close_lb[state='select_pressed'] {
-    border-image: url(:/res/tipclose.png);
+QPushButton#login_btn:pressed, QPushButton#confirm_btn:pressed, QPushButton#sure_btn:pressed,
+QDialog#RegisterDialog #page_2 QPushButton#return_btn:pressed {
+    background-color: #059A4C;
+    border-color: #059A4C;
 }
 
-#apply_sure_wid #sure_btn[state='normal']  {
-    background: #f0f0f0;
-    color: #2cb46e;
-    font-size: 16px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
+QPushButton#login_btn:disabled, QPushButton#confirm_btn:disabled, QPushButton#sure_btn:disabled {
+    color: #ECF8F1;
+    background-color: #8DDDB4;
+    border-color: #8DDDB4;
 }
 
-#apply_sure_wid #sure_btn[state='hover'] {
-    background: #d2d2d2;
-    color: #2cb46e;
-    font-size: 16px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
+QPushButton#reg_btn, QPushButton#cancel_btn, QDialog#ResetDialog QPushButton#return_btn {
+    color: #287A52;
+    background-color: #EDF8F2;
+    border: 1px solid #D6EEE1;
 }
 
-#apply_sure_wid #sure_btn[state='press'] {
-    background: #c6c6c6;
-    color: #2cb46e;
-    font-size: 16px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
+QPushButton#reg_btn:hover, QPushButton#cancel_btn:hover,
+QDialog#ResetDialog QPushButton#return_btn:hover {
+    color: #087A43;
+    background-color: #E0F4E9;
+    border-color: #BDE5D1;
 }
 
-#apply_sure_wid #cancel_btn[state='normal']  {
-    background: #f0f0f0;
-    color: #2e2f30;
-    font-size: 16px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
+QPushButton#reg_btn:pressed, QPushButton#cancel_btn:pressed,
+QDialog#ResetDialog QPushButton#return_btn:pressed {
+    background-color: #D1EEDF;
 }
 
-#apply_sure_wid #cancel_btn[state='hover'] {
-    background: #d2d2d2;
-    color: #2e2f30;
-    font-size: 16px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
+QPushButton#verify_btn {
+    color: #087A43;
+    background-color: #EDF8F2;
+    border: 1px solid #CFEBDD;
+    border-radius: 9px;
+    padding: 0px 10px;
+    font-size: 13px;
 }
 
-#apply_sure_wid #cancel_btn[state='press'] {
-    background: #c6c6c6;
-    color: #2e2f30;
-    font-size: 16px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
+QPushButton#verify_btn:hover {
+    background-color: #DFF4E8;
+    border-color: #B8E2CE;
 }
 
-
-
-#con_user_list {
-    background-color: rgb(247,247,248);
-    border: none;
+QPushButton#verify_btn:disabled {
+    color: #7DA18E;
+    background-color: #F0F4F2;
+    border-color: #E4EAE7;
 }
 
-#con_user_list::item:selected {
-    background-color: #d3d7d4;
-    border: none;
-    outline: none;
-}
-
-#con_user_list::item:hover {
-    background-color: rgb(206,207,208);
-    border: none;
-    outline: none;
-}
-
-#con_user_list::focus {
-    border: none;
-    outline: none;
-}
-
-
-#GroupTipItem {
-    background-color: #eaeaea;
-    border: none;
-}
-
-#GroupTipItem QLabel{
-    color: #2e2f30;
-    font-size: 12px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border: none;
-}
-
-#new_friend_item {
-     border-bottom: 1px solid #eaeaea;
-}
-
-#LineItem {
-    background-color:rgb(247,247,247);
-    border: none;
-}
-
-
-
-
-#friend_apply_lb {
-    font-family: "Microsoft YaHei";
-    font-size: 18px;
-    font-weight: normal;
-}
-
-#friend_apply_wid {
-    background-color: #f1f2f3;
-    border-bottom: 1px solid #ede9e7;
-}
-
-#apply_friend_list {
-    background-color: #f1f2f3;
-    border-left: 1px solid #ede9e7;
-    border-top: none;
-    border-right: none;
-    border-bottom: none;
-}
-
-ApplyFriendItem {
-    background-color: #f1f2f3;
-    border-bottom: 2px solid #dbd9d9;
-}
-
-ApplyFriendItem #user_chat_lb{
-    color: #a2a2a2;
-    font-size: 14px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-}
-
-ApplyFriendItem #addBtn[state='normal'] {
-    background-color: #d3d7d4;
-    color: #2cb46e;
-    font-size: 16px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
-}
-
-ApplyFriendItem #addBtn[state='hover'] {
-    background-color: #D3D3D3;
-    color: #2cb46e;
-    font-size: 16px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
-}
-
-ApplyFriendItem #addBtn[state='press'] {
-    background-color: #BEBEBE;
-    color: #2cb46e;
-    font-size: 16px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
-}
-
-#already_add_lb{
-    color:rgb(153,153,153);
+QLabel#err_tip {
+    color: #7A8981;
     font-size: 12px;
-    font-family: "Microsoft YaHei";
 }
 
-
-
-#AuthenFriend {
-    border: 2px solid #f1f1f1;
-    font-size: 14px;
-    background: #f7f7f8;
+QLabel#err_tip[state='normal'] {
+    color: #078449;
 }
+
+QLabel#err_tip[state='err'] {
+    color: #D14343;
+}
+
+QLabel#forget_label {
+    color: #68776F;
+    font-size: 13px;
+}
+
+QLabel#forget_label[state='hover'], QLabel#forget_label[state='selected_hover'] {
+    color: #07A653;
+}
+
+QLabel#pass_visible, QLabel#ack_visible {
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+QLabel#pass_visible[state='invisible'], QLabel#ack_visible[state='invisible'],
+QLabel#pass_visible[state='invisible_hover'], QLabel#ack_visible[state='invisible_hover'] {
+    border-image: url(:/res/ui/eye_off.svg);
+}
+
+QLabel#pass_visible[state='visible'], QLabel#ack_visible[state='visible'],
+QLabel#pass_visible[state='visible_hover'], QLabel#ack_visible[state='visible_hover'] {
+    border-image: url(:/res/ui/eye_on.svg);
+}
+
+QDialog#RegisterDialog QLabel#tip_label {
+    color: #17251F;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+QDialog#RegisterDialog QLabel#tip2_label {
+    color: #7A8981;
+    font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   Main shell: navigation rail and conversation list
+   -------------------------------------------------------------------------- */
+
+QDialog#ChatDialog, QMainWindow {
+    background-color: #F3F6F4;
+}
+
+#side_bar_widget {
+    background-color: #172522;
+    border: none;
+}
+
+#side_head_lb {
+    background: transparent;
+    border: none;
+}
+
+#side_chat_lb[state='normal'] { border-image: url(:/res/ui/nav_chat.svg); }
+#side_chat_lb[state='hover'] { border-image: url(:/res/ui/nav_chat_hover.svg); }
+#side_chat_lb[state='pressed'],
+#side_chat_lb[state='selected_normal'],
+#side_chat_lb[state='selected_hover'],
+#side_chat_lb[state='selected_pressed'] { border-image: url(:/res/ui/nav_chat_active.svg); }
+
+#side_contact_lb[state='normal'] { border-image: url(:/res/ui/nav_contacts.svg); }
+#side_contact_lb[state='hover'] { border-image: url(:/res/ui/nav_contacts_hover.svg); }
+#side_contact_lb[state='pressed'],
+#side_contact_lb[state='selected_normal'],
+#side_contact_lb[state='selected_hover'],
+#side_contact_lb[state='selected_pressed'] { border-image: url(:/res/ui/nav_contacts_active.svg); }
 
 #red_point {
     border-image: url(:/res/red_point.png);
 }
 
-#FindFailDlg{
-   background-color: #ffffff;
+#chat_user_widget {
+    background-color: #F7F9F8;
+    border-right: 1px solid #E4EAE7;
 }
 
-#fail_tip, #fail_tip2 {
+#search_widget {
+    background-color: #F7F9F8;
+}
+
+QLineEdit#search_edit, CustomizeEdit#search_edit {
+    color: #26342D;
+    background-color: #EAF0ED;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 0px 10px 0px 4px;
+    font-size: 13px;
+    selection-background-color: #BCEBD2;
+}
+
+QLineEdit#search_edit:hover, CustomizeEdit#search_edit:hover {
+    background-color: #E5ECE9;
+}
+
+QLineEdit#search_edit:focus, CustomizeEdit#search_edit:focus {
+    background-color: #FFFFFF;
+    border: 1px solid #8BD4AC;
+}
+
+#search_widget #add_btn[state='normal'] { border-image: url(:/res/ui/add_friend_normal.svg); }
+#search_widget #add_btn[state='hover'] { border-image: url(:/res/ui/add_friend_hover.svg); }
+#search_widget #add_btn[state='press'] { border-image: url(:/res/ui/add_friend_press.svg); }
+
+#chat_user_list, #search_list, #con_user_list {
+    background-color: transparent;
+    border: none;
+    outline: 0;
+    padding: 6px 8px;
+}
+
+#chat_user_list::item, #search_list::item, #con_user_list::item {
+    border: none;
+    border-radius: 10px;
+    padding: 0px;
+    margin: 2px 0px;
+}
+
+#chat_user_list::item:hover, #search_list::item:hover, #con_user_list::item:hover {
+    background-color: #EEF3F0;
+}
+
+#chat_user_list::item:selected, #search_list::item:selected, #con_user_list::item:selected {
+    background-color: #DDF4E9;
+}
+
+ChatUserWid, ConUserItem {
+    background-color: transparent;
+    border: none;
+}
+
+#user_name_lb {
+    color: #1C2923;
     font-size: 14px;
-    font-family: "Microsoft YaHei";
+    font-weight: 600;
 }
 
-#fail_sure_btn[state='normal']{
-    background: #07c160;
-    color: #ffffff;
-    font-size: 14px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
+#user_chat_lb {
+    color: #7A8881;
+    font-size: 12px;
 }
 
-#fail_sure_btn[state='hover']{
-    background: #3bbb4b;
-    color: #ffffff;
-    font-size: 14px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
-    border-radius: 20px; /* 设置圆角 */
+#time_wid #time_lb {
+    color: #A0ACA6;
+    font-size: 11px;
 }
 
-#fail_sure_btn[state='press']{
-   background: #07c160;
-   color: #ffffff;
-   font-size: 14px; /* 设置字体大小 */
-   font-family: "Microsoft YaHei"; /* 设置字体 */
-   border-radius: 20px; /* 设置圆角 */
+#invalid_item {
+    background-color: transparent;
+    border: none;
 }
 
+#add_tip { border-image: url(:/res/addtip.png); }
+#right_tip { border-image: url(:/res/right_tip.png); }
+#message_tip { color: #7A8881; font-size: 13px; }
 
-#friend_info_page #name_lb {
-    color: #161616;
-    font-size: 18px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
+/* --------------------------------------------------------------------------
+   Conversation pane and composer
+   -------------------------------------------------------------------------- */
+
+#chat_page {
+    background-color: #F3F6F4;
 }
 
-#friend_info_page #nick_tip,
-#friend_info_page #nick_lb,
-#friend_info_page #bak_lb,
-#friend_info_page #bak_tip
-{
-    color: #161616;
-    font-size: 14px; /* 设置字体大小 */
-    font-family: "Microsoft YaHei"; /* 设置字体 */
+#title_widget {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E3EAE6;
 }
 
-#msg_chat[state='normal'] {
- border-image: url(:/res/msg_chat_normal.png);
+#title_label {
+    color: #17251F;
+    font-size: 17px;
+    font-weight: 600;
+    padding-left: 12px;
 }
 
-#msg_chat[state='hover'] {
- border-image: url(:/res/msg_chat_hover.png);
+#chat_data_list, #chat_bg {
+    background-color: #F3F6F4;
+    border: none;
 }
 
-#msg_chat[state='press'] {
- border-image: url(:/res/msg_chat_press.png);
+#chat_area {
+    background-color: transparent;
+    border: none;
 }
 
-#video_chat[state='normal'] {
- border-image: url(:/res/video_chat_normal.png);
+#chat_user_name {
+    color: #89968F;
+    font-size: 12px;
 }
 
-#video_chat[state='hover'] {
- border-image: url(:/res/video_chat_hover.png);
+#tool_widget {
+    background-color: #FFFFFF;
+    border-top: 1px solid #E3EAE6;
+    border-bottom: 1px solid #EDF1EF;
 }
 
-#video_chat[state='press'] {
- border-image: url(:/res/video_chat_press.png);
+#emo_label[state='normal'] { border-image: url(:/res/ui/smile.svg); }
+#emo_label[state='hover'] { border-image: url(:/res/ui/smile_hover.svg); }
+#emo_label[state='press'] { border-image: url(:/res/ui/smile_press.svg); }
+
+#file_label[state='normal'] { border-image: url(:/res/ui/folder.svg); }
+#file_label[state='hover'] { border-image: url(:/res/ui/folder_hover.svg); }
+#file_label[state='press'] { border-image: url(:/res/ui/folder_press.svg); }
+
+#chat_edit {
+    color: #26342D;
+    background-color: #FFFFFF;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    placeholder-text-color: #A0ACA6;
+    selection-background-color: #BCEBD2;
 }
 
-#voice_chat[state='normal'] {
- border-image: url(:/res/voice_chat_normal.png);
+#send_widget {
+    background-color: #FFFFFF;
+    border: none;
 }
 
-#voice_chat[state='hover'] {
- border-image: url(:/res/voice_chat_hover.png);
+#send_btn[state='normal'], #receive_btn[state='normal'] {
+    color: #FFFFFF;
+    background-color: #07C160;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-#voice_chat[state='press'] {
- border-image: url(:/res/voice_chat_press.png);
+#send_btn[state='hover'], #receive_btn[state='hover'] {
+    background-color: #06AD56;
 }
 
+#send_btn[state='press'], #receive_btn[state='press'] {
+    background-color: #059A4C;
+}
+
+/* --------------------------------------------------------------------------
+   Contacts / new friends
+   -------------------------------------------------------------------------- */
+
+ApplyFriendPage {
+    background-color: #F7F9F8;
+}
+
+#friend_apply_lb {
+    color: #17251F;
+    font-size: 17px;
+    font-weight: 600;
+    padding-left: 22px;
+}
+
+#friend_apply_wid {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E7EDE9;
+}
+
+#apply_friend_list {
+    background-color: transparent;
+    border: none;
+    outline: 0;
+    padding: 4px 14px 12px 14px;
+}
+
+ApplyFriendItem {
+    background-color: transparent;
+    border-bottom: 1px solid #EDF1EF;
+}
+
+ApplyFriendItem #user_chat_lb {
+    color: #7A8881;
+    font-size: 12px;
+}
+
+ApplyFriendItem #addBtn {
+    border-radius: 8px;
+    padding: 0px 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+ApplyFriendItem #addBtn[state='normal'] {
+    color: #087A43;
+    background-color: #E6F7EE;
+    border: 1px solid #CBEBDA;
+}
+
+ApplyFriendItem #addBtn[state='hover'] {
+    color: #FFFFFF;
+    background-color: #07C160;
+    border-color: #07C160;
+}
+
+ApplyFriendItem #addBtn[state='press'] {
+    color: #FFFFFF;
+    background-color: #059A4C;
+    border-color: #059A4C;
+}
+
+#already_add_lb {
+    color: #9AA6A0;
+    font-size: 12px;
+}
+
+#GroupTipItem {
+    background-color: transparent;
+    border: none;
+}
+
+#GroupTipItem QLabel {
+    color: #73827A;
+    font-size: 13px;
+    font-weight: 600;
+    padding-left: 8px;
+}
+
+#new_friend_item { border-bottom: 1px solid #E7EDE9; }
+#LineItem { background-color: transparent; border: none; }
+
+/* --------------------------------------------------------------------------
+   Search result and feedback dialogs
+   -------------------------------------------------------------------------- */
+
+QDialog#FindSuccessDlg, QDialog#FindFailDlg {
+    background-color: #FFFFFF;
+    border: 1px solid #E1E9E5;
+    border-radius: 16px;
+}
+
+#name_lb {
+    color: #17251F;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#fail_tip {
+    color: #17251F;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#fail_tip2 {
+    color: #7A8881;
+    font-size: 13px;
+}
+
+#add_friend_btn, #fail_sure_btn {
+    color: #FFFFFF;
+    background-color: #07C160;
+    border: none;
+    border-radius: 9px;
+    padding: 0px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#add_friend_btn[state='hover'], #fail_sure_btn[state='hover'] {
+    background-color: #06AD56;
+}
+
+#add_friend_btn[state='press'], #fail_sure_btn[state='press'] {
+    background-color: #059A4C;
+}
+
+/* --------------------------------------------------------------------------
+   Friend profile
+   -------------------------------------------------------------------------- */
+
+FriendInfoPage {
+    background-color: #F3F6F4;
+}
+
+#FriendInfoPage #widget {
+    background-color: #FFFFFF;
+    border: 1px solid #E3EAE6;
+    border-radius: 16px;
+}
+
+#FriendInfoPage #icon_lb {
+    background-color: #E7F5EE;
+    border-radius: 43px;
+}
+
+#FriendInfoPage #name_lb {
+    color: #17251F;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+#FriendInfoPage #nick_tip, #FriendInfoPage #bak_tip {
+    color: #8B9791;
+    font-size: 13px;
+}
+
+#FriendInfoPage #nick_lb, #FriendInfoPage #bak_lb {
+    color: #34443C;
+    font-size: 14px;
+}
+
+#msg_chat[state='normal'] { border-image: url(:/res/ui/action_message.svg); }
+#msg_chat[state='hover'] { border-image: url(:/res/ui/action_message_hover.svg); }
+#msg_chat[state='press'] { border-image: url(:/res/ui/action_message_press.svg); }
+
+#voice_chat[state='normal'] { border-image: url(:/res/ui/action_voice.svg); }
+#voice_chat[state='hover'] { border-image: url(:/res/ui/action_voice_hover.svg); }
+#voice_chat[state='press'] { border-image: url(:/res/ui/action_voice_press.svg); }
+
+#video_chat[state='normal'] { border-image: url(:/res/ui/action_video.svg); }
+#video_chat[state='hover'] { border-image: url(:/res/ui/action_video_hover.svg); }
+#video_chat[state='press'] { border-image: url(:/res/ui/action_video_press.svg); }
+
+/* --------------------------------------------------------------------------
+   Add friend / authenticate friend forms
+   -------------------------------------------------------------------------- */
+
+QDialog#ApplyFriend, QDialog#AuthenFriend {
+    background-color: #F3F6F4;
+    border: none;
+}
+
+#scrollArea {
+    background-color: transparent;
+    border: none;
+}
+
+#scrollcontent {
+    background-color: transparent;
+}
+
+#apply_lb {
+    color: #17251F;
+    font-size: 22px;
+    font-weight: 600;
+    padding-left: 2px;
+}
+
+#apply_wid {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E9E5;
+    border-radius: 14px;
+}
+
+#apply_wid QLabel {
+    color: #73827A;
+    font-size: 13px;
+}
+
+#apply_wid #name_ed, #apply_wid #back_ed {
+    color: #26342D;
+    background-color: #F6F8F7;
+    border: 1px solid #E3E9E6;
+    border-radius: 8px;
+    padding: 0px 10px;
+    font-size: 14px;
+}
+
+#apply_wid #name_ed:focus, #apply_wid #back_ed:focus,
+#apply_wid #lb_ed:focus {
+    border: 1px solid #7ECFA3;
+    background-color: #FFFFFF;
+}
+
+#apply_wid #lb_ed {
+    color: #26342D;
+    background-color: transparent;
+    border: none;
+    padding: 0px 4px;
+    font-size: 13px;
+}
+
+#tipslb {
+    padding: 5px 10px;
+    color: #4D6257;
+    background-color: #F0F4F2;
+    border: 1px solid #E4EAE7;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+#tipslb[state='hover'] {
+    color: #087A43;
+    background-color: #E8F7EF;
+    border-color: #C9EBDA;
+}
+
+#tipslb[state='pressed'],
+#tipslb[state='selected_normal'],
+#tipslb[state='selected_hover'] {
+    color: #087A43;
+    background-color: #DDF4E9;
+    border-color: #B7E3CD;
+}
+
+#FriendLabel {
+    color: #087A43;
+    background-color: #E2F6EC;
+    border: 1px solid #C9EBDA;
+    border-radius: 12px;
+}
+
+#apply_wid #tip_lb {
+    color: #98A49E;
+    font-size: 12px;
+}
+
+#gridWidget {
+    background-color: transparent;
+}
+
+#input_tip_wid {
+    background-color: #F3F6F4;
+    border: 1px solid #E3EAE6;
+    border-radius: 8px;
+}
+
+#more_lb {
+    border-image: url(:/res/ui/arrow_down.svg);
+}
+
+#close_lb {
+    border-image: url(:/res/ui/close_tag.svg);
+}
+
+#apply_sure_wid {
+    background-color: transparent;
+}
+
+#apply_sure_wid #sure_btn, #apply_sure_wid #cancel_btn {
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#apply_sure_wid #sure_btn[state='normal'] {
+    color: #FFFFFF;
+    background-color: #07C160;
+    border: 1px solid #07C160;
+}
+
+#apply_sure_wid #sure_btn[state='hover'] {
+    background-color: #06AD56;
+    border-color: #06AD56;
+}
+
+#apply_sure_wid #sure_btn[state='press'] {
+    background-color: #059A4C;
+    border-color: #059A4C;
+}
+
+#apply_sure_wid #cancel_btn[state='normal'] {
+    color: #53675C;
+    background-color: #FFFFFF;
+    border: 1px solid #D9E2DD;
+}
+
+#apply_sure_wid #cancel_btn[state='hover'] {
+    color: #087A43;
+    background-color: #EDF8F2;
+    border-color: #BFE4D0;
+}
+
+#apply_sure_wid #cancel_btn[state='press'] {
+    background-color: #DDF2E8;
+    border-color: #AEDDC5;
+}
+
+/* --------------------------------------------------------------------------
+   Loading state
+   -------------------------------------------------------------------------- */
+
+LoadingDialog {
+    background: transparent;
+}
+
+#loading_lb {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #E3EAE6;
+    border-radius: 14px;
+}

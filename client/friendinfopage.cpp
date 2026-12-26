@@ -1,5 +1,6 @@
 #include "friendinfopage.h"
 #include "ui_friendinfopage.h"
+#include "avatarimageutils.h"
 #include <QDebug>
 
 FriendInfoPage::FriendInfoPage(QWidget *parent) :
@@ -23,9 +24,9 @@ void FriendInfoPage::SetInfo(std::shared_ptr<UserInfo> user_info)
     // 加载图片
     QPixmap pixmap(user_info->_icon);
 
-    // 设置图片自动缩放
-    ui->icon_lb->setPixmap(pixmap.scaled(ui->icon_lb->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    ui->icon_lb->setScaledContents(true);
+    ui->icon_lb->setScaledContents(false);
+    ui->icon_lb->setPixmap(AvatarImageUtils::circularPixmap(
+        pixmap.toImage(), ui->icon_lb->size(), ui->icon_lb->devicePixelRatioF()));
 
     ui->name_lb->setText(user_info->_name);
     ui->nick_lb->setText(user_info->_nick);

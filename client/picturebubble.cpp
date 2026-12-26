@@ -1,5 +1,6 @@
 ﻿#include "PictureBubble.h"
 #include <QLabel>
+#include "avatarimageutils.h"
 
 
 #define PIC_MAX_WIDTH 160
@@ -9,9 +10,11 @@ PictureBubble::PictureBubble(const QPixmap &picture, ChatRole role, QWidget *par
     :BubbleFrame(role, parent)
 {
     QLabel *lb = new QLabel();
-    lb->setScaledContents(true);
-    QPixmap pix = picture.scaled(QSize(PIC_MAX_WIDTH, PIC_MAX_HEIGHT), Qt::KeepAspectRatio);
-    lb->setPixmap(pix);
+    lb->setScaledContents(false);
+    QPixmap pix = picture.scaled(QSize(PIC_MAX_WIDTH, PIC_MAX_HEIGHT),
+                                 Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    lb->setPixmap(AvatarImageUtils::roundedPixmap(
+        pix, pix.size(), 8.0, lb->devicePixelRatioF()));
     this->setWidget(lb);
 
     int left_margin = this->layout()->contentsMargins().left();

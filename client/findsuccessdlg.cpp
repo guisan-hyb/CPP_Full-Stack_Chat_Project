@@ -1,5 +1,6 @@
 #include "findsuccessdlg.h"
 #include "applyfriend.h"
+#include "avatarimageutils.h"
 #include "ui_findsuccessdlg.h"
 #include <QDir>
 
@@ -21,10 +22,9 @@ FindSuccessDlg::FindSuccessDlg(QWidget *parent)
     QString app_path = QCoreApplication::applicationDirPath();
     QString pix_path = QDir::toNativeSeparators(app_path +
                                                 QDir::separator() + "static"+QDir::separator()+"head_1.jpg");
-    QPixmap head_pix(pix_path);
-    head_pix = head_pix.scaled(ui->head_lb->size(),
-                               Qt::KeepAspectRatio, Qt::SmoothTransformation);
-    ui->head_lb->setPixmap(head_pix);
+    ui->head_lb->setScaledContents(false);
+    ui->head_lb->setPixmap(AvatarImageUtils::circularPixmap(
+        QPixmap(pix_path).toImage(), ui->head_lb->size(), ui->head_lb->devicePixelRatioF()));
     ui->add_friend_btn->SetState("normal","hover","press");
     this->setModal(true);
 }
@@ -37,6 +37,8 @@ FindSuccessDlg::~FindSuccessDlg()
 void FindSuccessDlg::SetSearchInfo(std::shared_ptr<SearchInfo> si)
 {
     ui->name_lb->setText(si->_name);
+    ui->head_lb->setPixmap(AvatarImageUtils::circularPixmap(
+        QPixmap(si->_icon).toImage(), ui->head_lb->size(), ui->head_lb->devicePixelRatioF()));
     _si = si;
 }
 

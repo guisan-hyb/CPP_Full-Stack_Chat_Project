@@ -13,6 +13,10 @@ SOURCES += \
     applyfriendlist.cpp \
     applyfriendpage.cpp \
     authenfriend.cpp \
+    avatareditdialog.cpp \
+    avatarimageeditor.cpp \
+    avatarimageutils.cpp \
+    avatarstore.cpp \
     bubbleframe.cpp \
     chatdialog.cpp \
     chatitembase.cpp \
@@ -58,6 +62,10 @@ HEADERS += \
     applyfriendlist.h \
     applyfriendpage.h \
     authenfriend.h \
+    avatareditdialog.h \
+    avatarimageeditor.h \
+    avatarimageutils.h \
+    avatarstore.h \
     bubbleframe.h \
     chatdialog.h \
     chatitembase.h \

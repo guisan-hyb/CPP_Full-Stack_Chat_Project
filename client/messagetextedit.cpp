@@ -8,7 +8,9 @@ MessageTextEdit::MessageTextEdit(QWidget *parent)
 {
 
     //this->setStyleSheet("border: none;");
-    this->setMaximumHeight(60);
+    this->setMaximumHeight(86);
+    this->setMinimumHeight(86);
+    this->setPlaceholderText(QStringLiteral("输入消息…"));
 
     //    connect(this,SIGNAL(textChanged()),this,SLOT(textEditChanged()));
 

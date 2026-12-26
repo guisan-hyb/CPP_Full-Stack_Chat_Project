@@ -1,6 +1,10 @@
 #include "chatdialog.h"
 #include "ui_chatdialog.h"
 #include <QAction>
+#include <QKeyEvent>
+#include <QTimer>
+#include "avatareditdialog.h"
+#include "avatarimageutils.h"
 #include "chatuserwid.h"
 #include "loadingdialog.h"
 #include <QMouseEvent>
@@ -20,29 +24,29 @@ ChatDialog::ChatDialog(QWidget *parent)
 
     // 创建搜索动作并设置图标
     QAction* searchAction = new QAction(ui->search_edit);
-    searchAction->setIcon(QIcon(":/res/search.png"));
+    searchAction->setIcon(QIcon(":/res/ui/search.svg"));
     ui->search_edit->addAction(searchAction,QLineEdit::LeadingPosition);
     ui->search_edit->setPlaceholderText(QStringLiteral("搜索"));
 
     // 创建清除动作并设置图标
     QAction* clearAction = new QAction(ui->search_edit);
-    clearAction->setIcon(QIcon(":/res/close_transparent.png"));
+    clearAction->setIcon(QIcon());
     // 初始时不显示清楚图标
     // 将清除动作添加到LineEdit的末尾位置
     ui->search_edit->addAction(clearAction,QLineEdit::TrailingPosition);
     // 当需要显式清除图标时，更改为实际的清楚图标
     connect(ui->search_edit,&QLineEdit::textEdited,[clearAction](const QString& text){
         if(!text.isEmpty()){
-            clearAction->setIcon(QIcon(":/res/close_search.png"));
+            clearAction->setIcon(QIcon(":/res/ui/clear.svg"));
         }else{
-            clearAction->setIcon(QIcon(":/res/close_transparent.png"));
+            clearAction->setIcon(QIcon());
         }
     });
 
     // 连接清除动作的触发信号到槽函数，用于清除文本
     connect(clearAction, &QAction::triggered, [this, clearAction]() {
         ui->search_edit->clear();
-        clearAction->setIcon(QIcon(":/res/close_transparent.png")); // 清除文本后，切换回透明图标
+        clearAction->setIcon(QIcon()); // 清除文本后隐藏按钮
         ui->search_edit->clearFocus();
         //清除按钮被按下则不显示搜索框
         ShowSearch(false);
@@ -57,11 +61,13 @@ ChatDialog::ChatDialog(QWidget *parent)
     addChatUserList();
 
 
-    QPixmap pixmap(":/res/head_1.jpg"); // 加载图片
-    // ui->side_head_lb->setPixmap(pixmap); // 将图片设置到QLabel上
-    QPixmap scaledPixmap = pixmap.scaled( ui->side_head_lb->size(), Qt::KeepAspectRatio); // 将图片缩放到label的大小
-    ui->side_head_lb->setPixmap(scaledPixmap); // 将缩放后的图片设置到QLabel上
-    ui->side_head_lb->setScaledContents(true); // 设置QLabel自动缩放图片内容以适应大小
+    ui->side_head_lb->setScaledContents(false);
+    ui->side_head_lb->setCursor(Qt::PointingHandCursor);
+    ui->side_head_lb->setToolTip(QStringLiteral("点击编辑头像"));
+    ui->side_head_lb->setAccessibleName(QStringLiteral("我的头像，点击编辑"));
+    ui->side_head_lb->setFocusPolicy(Qt::StrongFocus);
+    ui->side_head_lb->installEventFilter(this);
+    refreshSelfAvatar();
 
     ui->side_chat_lb->setProperty("state","normal");
 
@@ -150,11 +156,73 @@ ChatDialog::~ChatDialog()
 
 bool ChatDialog::eventFilter(QObject *watched, QEvent *event)
 {
+    if (watched == ui->side_head_lb) {
+        if (event->type() == QEvent::MouseButtonRelease) {
+            const auto *mouseEvent = static_cast<QMouseEvent *>(event);
+            if (mouseEvent->button() == Qt::LeftButton
+                && ui->side_head_lb->rect().contains(mouseEvent->position().toPoint())) {
+                QTimer::singleShot(0, this, &ChatDialog::editAvatar);
+                return true;
+            }
+        } else if (event->type() == QEvent::KeyPress) {
+            const auto *keyEvent = static_cast<QKeyEvent *>(event);
+            if (keyEvent->key() == Qt::Key_Return
+                || keyEvent->key() == Qt::Key_Enter
+                || keyEvent->key() == Qt::Key_Space) {
+                QTimer::singleShot(0, this, &ChatDialog::editAvatar);
+                return true;
+            }
+        }
+    }
+
     if (event->type() == QEvent::MouseButtonPress) {
         QMouseEvent *mouseEvent = static_cast<QMouseEvent*>(event);
         handleGlobalMousePress(mouseEvent);
     }
     return QDialog::eventFilter(watched, event);
+}
+
+void ChatDialog::refreshSelfAvatar()
+{
+    const auto userInfo = UserMgr::GetInstance()->GetUserInfo();
+    const int uid = userInfo ? userInfo->_uid : 0;
+    QString warning;
+    const QImage image = _avatar_store.loadForUser(uid, nullptr, &warning);
+    if (!warning.isEmpty()) {
+        qWarning() << warning;
+    }
+    ui->side_head_lb->setPixmap(
+        AvatarImageUtils::circularPixmap(image,
+                                         ui->side_head_lb->size(),
+                                         ui->side_head_lb->devicePixelRatioF()));
+}
+
+void ChatDialog::editAvatar()
+{
+    const auto userInfo = UserMgr::GetInstance()->GetUserInfo();
+    if (!userInfo || userInfo->_uid <= 0) {
+        QMessageBox::warning(this, QStringLiteral("无法编辑头像"),
+                             QStringLiteral("当前用户信息尚未加载，请稍后重试。"));
+        return;
+    }
+
+    const int uid = userInfo->_uid;
+    QString warning;
+    const QImage currentImage = _avatar_store.loadForUser(uid, nullptr, &warning);
+
+    AvatarEditDialog dialog(currentImage, this);
+    dialog.setOutputSize(AvatarImageUtils::StandardAvatarSize);
+    dialog.setImageAcceptor([this, uid](const QImage &image, QString *error) {
+        return _avatar_store.saveForUser(uid, image, error);
+    });
+    if (!warning.isEmpty()) {
+        qWarning() << warning;
+    }
+
+    if (dialog.exec() == QDialog::Accepted) {
+        UserMgr::GetInstance()->SetSelfIcon(_avatar_store.avatarPathForUser(uid));
+        refreshSelfAvatar();
+    }
 }
 
 void ChatDialog::handleGlobalMousePress(QMouseEvent *event)

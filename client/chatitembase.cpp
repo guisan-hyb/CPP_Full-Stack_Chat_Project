@@ -1,4 +1,5 @@
 #include "chatitembase.h"
+#include "avatarimageutils.h"
 
 ChatItemBase::ChatItemBase(ChatRole role, QWidget *parent)
     : QWidget(parent)
@@ -6,21 +7,21 @@ ChatItemBase::ChatItemBase(ChatRole role, QWidget *parent)
 {
     m_pNameLabel    = new QLabel();
     m_pNameLabel->setObjectName("chat_user_name");
-    QFont font("Microsoft YaHei");
-    font.setPointSize(9);
+    QFont font("Microsoft YaHei UI");
+    font.setPixelSize(12);
     m_pNameLabel->setFont(font);
-    m_pNameLabel->setFixedHeight(20);
+    m_pNameLabel->setFixedHeight(18);
 
     m_pIconLabel    = new QLabel();
     m_pIconLabel->setScaledContents(true);
-    m_pIconLabel->setFixedSize(42, 42);
+    m_pIconLabel->setFixedSize(44, 44);
 
     m_pBubble       = new QWidget();
 
     QGridLayout *pGLayout = new QGridLayout();
-    pGLayout->setVerticalSpacing(3);
-    pGLayout->setHorizontalSpacing(3);
-    pGLayout->setContentsMargins(3,3,3,3);
+    pGLayout->setVerticalSpacing(4);
+    pGLayout->setHorizontalSpacing(8);
+    pGLayout->setContentsMargins(18, 8, 18, 6);
 
     QSpacerItem* pSpacer = new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
 
@@ -54,7 +55,8 @@ void ChatItemBase::setUserName(const QString &name)
 
 void ChatItemBase::setUserIcon(const QPixmap &icon)
 {
-    m_pIconLabel->setPixmap(icon);
+    m_pIconLabel->setPixmap(AvatarImageUtils::roundedPixmap(
+        icon, m_pIconLabel->size(), 10.0, m_pIconLabel->devicePixelRatioF()));
 }
 
 void ChatItemBase::setWidget(QWidget *w)

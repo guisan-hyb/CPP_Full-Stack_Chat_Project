@@ -15,16 +15,16 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <property name="leftMargin">
-    <number>120</number>
+    <number>64</number>
    </property>
    <property name="topMargin">
-    <number>120</number>
+    <number>64</number>
    </property>
    <property name="rightMargin">
-    <number>120</number>
+    <number>64</number>
    </property>
    <property name="bottomMargin">
-    <number>120</number>
+    <number>48</number>
    </property>
    <item>
     <widget class="QWidget" name="widget" native="true">
